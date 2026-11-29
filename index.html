@@ -4,13 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Little Chapters</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
 
 <style>
-
 * {
     box-sizing: border-box;
 }
@@ -18,9 +16,19 @@
 body {
     margin: 0;
     background: #f7ebd5;
-    font-family: 'Kalam', cursive;
     color: #69533d;
+    font-family: 'Kalam', cursive;
 }
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* HOME SCREEN */
 
 .home {
     position: relative;
@@ -29,9 +37,7 @@ body {
     height: 100dvh;
     min-height: 500px;
     margin: auto;
-    background-image: url('images/home.png');
-    background-size: cover;
-    background-position: center;
+    background: url('images/home.png') center / cover;
     overflow: hidden;
 }
 
@@ -53,12 +59,15 @@ h1 {
 .heart {
     color: #d6a05c;
     font-size: 30px;
-    margin: 5px;
 }
 
 .tagline {
     font-size: 18px;
-    margin: 8px 0;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
 }
 
 .start-button {
@@ -71,39 +80,105 @@ h1 {
     border: 2px solid #c77e70;
     border-radius: 40px;
     padding: 10px 35px;
-    font-family: inherit;
     font-size: 22px;
     white-space: nowrap;
-    cursor: pointer;
-    box-shadow: inset 0 0 12px #f5b9a6,
-                0 3px 6px #69533d22;
+    box-shadow: inset 0 0 12px #f5b9a6;
+}
+
+/* READING SELECTION */
+
+.reading {
+    position: relative;
+    width: min(100%, 75dvh);
+    aspect-ratio: 3 / 4;
+    margin: auto;
+}
+
+.reading-art {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.choice {
+    position: absolute;
+    left: 6%;
+    width: 87%;
+    background: transparent;
+    border: 2px solid transparent;
+    border-radius: 30px;
     transition: background 0.2s;
 }
 
-.start-button:hover {
-    background: #e8aa99;
+.choice:hover {
+    background: #ffffff25;
 }
 
-.start-button:active {
-    transform: translateX(-50%) scale(0.96);
+.choice:active {
+    background: #ffffff55;
 }
+
+.choice:focus-visible {
+    outline: 3px solid #69533d;
+}
+
+.age1 {
+    top: 16%;
+    height: 18%;
+}
+
+.age2 {
+    top: 35%;
+    height: 17%;
+}
+
+.age3 {
+    top: 53%;
+    height: 17%;
+}
+
+.age4 {
+    top: 71%;
+    height: 18%;
+}
+
+.back {
+    position: absolute;
+    top: 1%;
+    left: 2%;
+    width: 13%;
+    height: 9%;
+    background: transparent;
+    border: none;
+}
+
+.settings {
+    position: absolute;
+    top: 1%;
+    right: 2%;
+    width: 13%;
+    height: 9%;
+    background: transparent;
+    border: none;
+}
+
+/* LIBRARY */
 
 .library {
-    display: none;
-    min-height: 100dvh;
-    padding: 30px;
+    max-width: 600px;
+    margin: auto;
+    padding: 30px 20px;
     text-align: center;
+    min-height: 100dvh;
 }
 
-.library button {
-    font-family: inherit;
+.paper-button {
     background: #a4b58a;
-    color: white;
+    color: #fffaf0;
     border: none;
-    border-radius: 20px;
+    border-radius: 25px;
     padding: 12px 25px;
     font-size: 18px;
-    cursor: pointer;
 }
 
 </style>
@@ -111,44 +186,115 @@ h1 {
 
 <body>
 
-<main class="home" id="home">
+<!-- HOME -->
+
+<main class="screen home active" id="home">
 
     <div class="heading">
         <h1>Little Chapters</h1>
         <div class="heart">♡</div>
-        <p class="tagline">
-            Small stories. Big hearts.
-        </p>
+        <p class="tagline">Small stories. Big hearts.</p>
     </div>
 
-    <button class="start-button" onclick="openLibrary()">
+    <button class="start-button"
+        onclick="showScreen('reading')">
         Tap to Start
     </button>
 
 </main>
 
-<section class="library" id="library">
+<!-- READING SELECTION -->
+
+<section class="screen reading" id="reading">
+
+    <img class="reading-art"
+         src="images/reading.png"
+         alt="Choose your reading collection">
+
+    <button class="back"
+        aria-label="Back to home"
+        onclick="showScreen('home')">
+    </button>
+
+    <button class="settings"
+        aria-label="Settings"
+        onclick="showScreen('settings')">
+    </button>
+
+    <button class="choice age1"
+        aria-label="Ages 2 to 4"
+        onclick="chooseAge('Ages 2–4')">
+    </button>
+
+    <button class="choice age2"
+        aria-label="Ages 5 to 7"
+        onclick="chooseAge('Ages 5–7')">
+    </button>
+
+    <button class="choice age3"
+        aria-label="Ages 8 to 12"
+        onclick="chooseAge('Ages 8–12')">
+    </button>
+
+    <button class="choice age4"
+        aria-label="Grown-ups"
+        onclick="chooseAge('Grown-ups')">
+    </button>
+
+</section>
+
+<!-- STORY LIBRARY -->
+
+<section class="screen library" id="library">
 
     <h1>Choose a Story</h1>
 
+    <p id="selectedAge"></p>
+
+    <div class="heart">♡</div>
+
     <p>Our little library is growing!</p>
 
-    <button onclick="goHome()">
-        Back to Home
+    <button class="paper-button"
+        onclick="showScreen('reading')">
+        Choose Another Age
+    </button>
+
+</section>
+
+<!-- SETTINGS -->
+
+<section class="screen library" id="settings">
+
+    <h1>Settings</h1>
+
+    <p>More reading options are coming soon.</p>
+
+    <button class="paper-button"
+        onclick="showScreen('reading')">
+        Go Back
     </button>
 
 </section>
 
 <script>
 
-function openLibrary() {
-    document.getElementById('home').style.display = 'none';
-    document.getElementById('library').style.display = 'block';
+function showScreen(screenName) {
+    document.querySelectorAll('.screen').forEach(screen => {
+        screen.classList.remove('active');
+    });
+
+    document.getElementById(screenName)
+        .classList.add('active');
+
+    window.scrollTo(0, 0);
 }
 
-function goHome() {
-    document.getElementById('library').style.display = 'none';
-    document.getElementById('home').style.display = 'block';
+function chooseAge(age) {
+    document.getElementById('selectedAge')
+        .textContent = age;
+
+    showScreen('library');
 }
 
 </script>
