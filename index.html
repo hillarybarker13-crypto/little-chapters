@@ -2425,5 +2425,269 @@ window.addEventListener("orientationchange", () => {
 
 </script>
 
+
+<script>
+
+/* LITTLE CHAPTERS
+   MAPLE'S MISSING TEDDY — CORRECTION
+*/
+
+stories.teddy = {
+  title: "Maple's Missing Teddy",
+
+  pages: {
+
+    cover: {
+      image: "teddy-cover.png",
+      text: "Maple's Missing Teddy",
+      next: "01"
+    },
+
+    "01": {
+      image: "teddy-01.png",
+      text: "Maple woke up with a big, happy stretch. It was a cozy morning, and she couldn't wait to cuddle with her teddy. But when she looked in her bed, Teddy was gone!",
+      next: "02"
+    },
+
+    "02": {
+      image: "teddy-02.png",
+      text: "Oh no! Maple said. Where could Teddy be? Maybe I can find him!",
+      next: "03"
+    },
+
+    "03": {
+      image: "teddy-03.png",
+      text: "Maple decided to start searching. Where should she look first?",
+      paintedChoices: true,
+
+      regions: [
+        [.035, .36, .45, .60],
+        [.51, .36, .46, .60]
+      ],
+
+      choices: [
+        ["Look in her bedroom", "04a"],
+        ["Check the playhouse", "09"]
+      ]
+    },
+
+    "04a": {
+      image: "teddy-04a.png",
+      text: "Maple looked all around her bedroom. She checked under the pillow, in the blanket, and even in her toy basket. But Teddy wasn't there.",
+      next: "05"
+    },
+
+    "05": {
+      image: "teddy-05.png",
+      text: "Still determined, Maple thought, where else could he be? What should she do next?",
+      paintedChoices: true,
+
+      regions: [
+        [.025, .38, .46, .59],
+        [.51, .38, .46, .59]
+      ],
+
+      choices: [
+        ["Look in the living room", "06a"],
+        ["Check the garden", "06b"]
+      ]
+    },
+
+    "06a": {
+      image: "teddy-06a.png",
+      text: "Maple searched the living room. She looked on the couch, behind a cushion, and in her favorite reading chair. But Teddy still wasn't there.",
+      next: "07"
+    },
+
+    "06b": {
+      image: "teddy-06b.png",
+      text: "Maple searched the garden. She looked by the flower pots, under the bench, and near the little tree. Still no Teddy.",
+      next: "07"
+    },
+
+    "07": {
+      image: "teddy-07.png",
+      text: "Maple sat for a moment, feeling a little sad. Maybe I missed something. Or maybe someone saw Teddy! What should Maple do now?",
+      paintedChoices: true,
+
+      regions: [
+        [.40, .60, .27, .38],
+        [.70, .60, .28, .38]
+      ],
+
+      choices: [
+        ["Ask a friend for help", "08a"],
+        ["Look again more carefully", "08b"]
+      ]
+    },
+
+    "08a": {
+      image: "teddy-08a.png",
+      text: "Maple decided to ask her friend, Pip the Bunny, for help. Hi, Pip! Have you seen my Teddy? Pip thought for a moment. I think I saw something in the playhouse earlier!",
+      next: "09"
+    },
+
+    "08b": {
+      image: "teddy-08b.png",
+      text: "This time, Maple looked again more carefully. She noticed a little corner of blue fabric sticking out from under the couch. She reached in and pulled. Teddy!",
+      next: "final"
+    },
+
+    "04b": {
+      image: "teddy-04b.png",
+      text: "This time, when Maple searched the garden, she heard a soft rustle by the bush. There was Teddy! He had fallen out of the playhouse onto the grass! Maple scooped him up with a relieved smile.",
+      next: "final"
+    },
+
+    "09": {
+      image: "teddy-09.png",
+      text: "Maple hurried to the playhouse and peered inside. There he was! Teddy was sitting on a little blanket, just as cozy as could be!",
+      next: "10"
+    },
+
+    "10": {
+      image: "teddy-10.png",
+      text: "Maple giggled. You were here all along! She gave Teddy a big hug. It's good to have you back!",
+      next: "final"
+    },
+
+    final: {
+      image: "teddy-final.png",
+      text: "No matter where he was, Teddy always found his way back to Maple. Somehow, it's even nicer to cuddle when you've had to search a little!",
+      next: "end"
+    },
+
+    end: {
+      image: "teddy-end.png",
+      text: "The End. Would you like to see a different ending?",
+      paintedChoices: true,
+
+      regions: [
+        [.06, .49, .43, .48],
+        [.51, .49, .45, .48]
+      ],
+
+      choices: [
+        ["Yes! Let's try another choice", "@restart"],
+        ["No, I'm happy with this ending", "@library"]
+      ]
+    }
+
+  }
+
+};
+
+
+/* CORRECT IMAGE FILENAMES */
+
+const previousImagePaths = imagePaths;
+
+imagePaths = function(filename, data) {
+
+  if (filename.startsWith("teddy-")) {
+
+    return [
+      "images/teddy-pages/" + filename,
+      "teddy-pages/" + filename,
+      "images/teddy-watercolor-pages/teddy-pages/" + filename,
+      "teddy-watercolor-pages/teddy-pages/" + filename,
+      "images/" + filename
+    ];
+
+  }
+
+  return previousImagePaths(filename, data);
+
+};
+
+
+/* CORRECT INTERACTIVE DECISIONS */
+
+const previousChoosePath = choosePath;
+
+choosePath = async function(destination) {
+
+  if (turning || loading) return;
+
+  if (destination === "@restart") {
+
+    restartStory();
+    return;
+
+  }
+
+  if (destination === "@library") {
+
+    showScreen("library");
+    return;
+
+  }
+
+  if (activeStory !== "teddy") {
+
+    return previousChoosePath(destination);
+
+  }
+
+  if (
+    current === "07" &&
+    destination === "08b" &&
+    pageHistory.includes("06b")
+  ) {
+
+    destination = "04b";
+
+  }
+
+  const previous = current;
+  const session = sessionVersion;
+
+  const success = await turnTo(
+    destination,
+    "forward"
+  );
+
+  if (
+    success &&
+    session === sessionVersion
+  ) {
+
+    pageHistory.push(previous);
+
+  }
+
+};
+
+
+/* CLEAR OLD INCORRECT IMAGE REFERENCES */
+
+for (const filename of imageCache.keys()) {
+
+  if (filename.startsWith("teddy-")) {
+
+    imageCache.delete(filename);
+
+  }
+
+}
+
+
+/* MAKE MAPLE AVAILABLE IN THE LIBRARY */
+
+const mapleButton =
+  document.querySelector(".book-teddy");
+
+if (mapleButton) {
+
+  mapleButton.onclick = function() {
+
+    startStory("teddy");
+
+  };
+
+}
+
+</script>
+
 </body>
 </html>
