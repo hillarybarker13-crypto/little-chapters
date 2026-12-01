@@ -3,14 +3,22 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+
 <meta name="viewport"
 content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Little Chapters">
+<meta name="theme-color" content="#fff8e7">
+
+<link rel="apple-touch-icon" href="images/home.png">
 
 <title>Little Chapters</title>
 
 <style>
 
-@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Lora:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Patrick+Hand&display=swap');
 
 * {
   box-sizing: border-box;
@@ -22,9 +30,10 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #fff9eb;
-  color: #634831;
+  background: #fff8e7;
   font-family: 'Lora', Georgia, serif;
+  color: #634831;
+  overscroll-behavior: none;
 }
 
 button {
@@ -35,7 +44,7 @@ button {
 }
 
 button:focus-visible {
-  outline: 3px solid #80975e;
+  outline: 3px solid #82975c;
   outline-offset: 3px;
 }
 
@@ -43,6 +52,7 @@ button:focus-visible {
   display: none;
   position: fixed;
   inset: 0;
+  overflow: hidden;
   align-items: center;
   justify-content: center;
 }
@@ -51,46 +61,20 @@ button:focus-visible {
   display: flex;
 }
 
+/* FULL SCREEN ARTWORK */
+
 .artwork {
   position: relative;
   width: min(100vw, 75dvh);
-  aspect-ratio: 3 / 4;
+  height: min(100dvh, 133.333vw);
   background-size: 100% 100%;
+  background-position: center;
   background-repeat: no-repeat;
 }
 
 .home-art {
   background-image: url('images/home.png');
   text-align: center;
-}
-
-.home-title {
-  margin: 0;
-  padding-top: 13%;
-  font-family: 'Patrick Hand', cursive;
-  font-size: clamp(38px, 7vw, 65px);
-  color: #725139;
-}
-
-.home-subtitle {
-  font-family: 'Patrick Hand', cursive;
-  font-size: 21px;
-  margin-top: 4px;
-}
-
-.begin {
-  position: absolute;
-  bottom: 10%;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #d58c79;
-  color: #fffdf4;
-  padding: 15px 34px;
-  border-radius: 40px;
-  font-family: 'Patrick Hand', cursive;
-  font-size: 25px;
-  white-space: nowrap;
-  box-shadow: 0 4px 0 #b77863;
 }
 
 .age-art {
@@ -101,50 +85,63 @@ button:focus-visible {
   background-image: url('images/library.png');
 }
 
+.home-title {
+  margin: 0;
+  padding-top: 13%;
+  font-family: 'Patrick Hand', cursive;
+  font-size: clamp(40px, 8vw, 85px);
+  color: #715139;
+}
+
+.home-subtitle {
+  font-family: 'Patrick Hand', cursive;
+  font-size: clamp(20px, 3vw, 30px);
+  margin: 6px 0;
+}
+
+.begin {
+  position: absolute;
+  bottom: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 15px 38px;
+  border-radius: 40px;
+  background: #d78d79;
+  color: #fffaf0;
+  font-family: 'Patrick Hand', cursive;
+  font-size: clamp(24px, 4vw, 34px);
+  white-space: nowrap;
+  box-shadow: 0 4px 0 #b87664;
+}
+
 .hotspot {
   position: absolute;
   background: transparent;
-  padding: 0;
 }
 
-.age-option {
-  left: 6%;
-  width: 88%;
-}
-
-.age1 {
-  top: 16%;
-  height: 18%;
-}
-
-.age2 {
-  top: 35%;
-  height: 17%;
-}
-
-.age3 {
-  top: 53%;
-  height: 17%;
-}
-
-.age4 {
-  top: 71%;
-  height: 18%;
-}
-
-.back-hotspot {
+.back {
   top: 1%;
   left: 2%;
   width: 15%;
   height: 10%;
 }
 
-.settings-hotspot {
+.settings {
   top: 1%;
   right: 2%;
   width: 15%;
   height: 10%;
 }
+
+.age {
+  left: 6%;
+  width: 88%;
+}
+
+.age1 { top: 16%; height: 18%; }
+.age2 { top: 35%; height: 17%; }
+.age3 { top: 53%; height: 17%; }
+.age4 { top: 71%; height: 18%; }
 
 .first-book {
   left: 7%;
@@ -153,115 +150,107 @@ button:focus-visible {
   height: 25%;
 }
 
-/* IMMERSIVE STORYBOOK */
+/* IMMERSIVE READER */
 
 #reader {
-  background: #fff9eb;
-  overflow: hidden;
+  background: #fff8e7;
   touch-action: none;
   user-select: none;
+  -webkit-user-select: none;
 }
 
-#reader.active {
-  display: flex;
-}
-
-#surroundings {
-  position: absolute;
-  inset: -35px;
-  background-position: center;
-  background-size: cover;
-  filter: blur(30px);
-  opacity: .22;
-  pointer-events: none;
-}
-
-#page {
+#book {
   position: relative;
-  display: block;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1600px;
+}
+
+#paper {
+  position: relative;
   flex: none;
   overflow: hidden;
   transform-origin: left center;
-  background: #fff9eb;
-  touch-action: none;
+  will-change: transform;
 }
 
-#pageImage {
+#illustration {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: fill;
   pointer-events: none;
   -webkit-user-drag: none;
-  user-select: none;
 }
 
-#pageOverlay {
+#overlay {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
 
-/* Story words appear on the artwork itself */
+/* Words on illustrations without painted text */
 
-.story-caption {
+.story-text {
   position: absolute;
   top: 3%;
   left: 6%;
   width: 88%;
-  padding: 12px 16px;
-  border-radius: 22px 18px 24px 16px;
-  background: rgba(255,249,231,.94);
-  color: #59412d;
-  font-size: clamp(16px, 2.5vmin, 25px);
-  line-height: 1.4;
+  padding: 16px 18px;
   text-align: center;
-  box-shadow: 0 2px 12px #5c49241a;
+  font-family: 'Lora', Georgia, serif;
+  font-size: clamp(18px, 3vmin, 32px);
+  line-height: 1.4;
+  color: #513721;
+  background: #fff8e9ed;
+  border-radius: 30px 22px 28px 20px;
 }
 
-/* Decisions float directly over the picture */
+/* Choices appear over the page */
 
-.decision-group {
+.decisions {
   position: absolute;
-  bottom: 4%;
+  bottom: 5%;
   left: 5%;
   width: 90%;
   display: flex;
-  align-items: stretch;
-  gap: 10px;
+  gap: 12px;
   pointer-events: auto;
 }
 
-.decision {
+.choice {
   flex: 1;
   min-width: 0;
-  padding: 13px 9px;
-  background: #fff3dff5;
-  color: #634831;
-  border: 2px solid #c9ad77;
-  border-radius: 18px 15px 20px 16px;
+  min-height: 54px;
+  padding: 14px 10px;
   font-family: 'Patrick Hand', cursive;
-  font-size: clamp(17px, 2.7vmin, 24px);
+  font-size: clamp(20px, 3.3vmin, 30px);
   line-height: 1.15;
-  box-shadow: 0 4px 0 #927a4b55,
-              0 5px 15px #49392122;
-  animation: choiceAppear .45s ease both;
+  color: #654832;
+  background: #fff2d9f5;
+  border: 2px solid #c8ad79;
+  border-radius: 22px 18px 25px 19px;
+  box-shadow: 0 4px 0 #9b80584d;
+  animation: bloom .45s ease both;
 }
 
-.decision:nth-child(2) {
-  background: #eaf0d9f5;
-  border-color: #9dab79;
-  animation-delay: .12s;
+.choice:nth-child(2) {
+  background: #e8efd8f5;
+  border-color: #a2b182;
+  animation-delay: .1s;
 }
 
-.decision:active {
+.choice:active {
   transform: scale(.96);
 }
 
-@keyframes choiceAppear {
+@keyframes bloom {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(15px);
   }
   to {
     opacity: 1;
@@ -269,13 +258,13 @@ button:focus-visible {
   }
 }
 
-/* Invisible buttons for already-painted choices */
+/* Clickable painted choices */
 
 .painted-choice {
   position: absolute;
-  pointer-events: auto;
   background: transparent;
-  border-radius: 15px;
+  pointer-events: auto;
+  border-radius: 20px;
 }
 
 .painted-left {
@@ -292,150 +281,152 @@ button:focus-visible {
   height: 21%;
 }
 
-.painted-choice:hover {
-  background: #ffffff15;
+/* Page turning */
+
+.forward {
+  animation: turnForward .48s ease both;
 }
 
-/* Page turning animation */
-
-.turn-forward {
-  animation: forward .38s ease both;
+.backward {
+  animation: turnBackward .48s ease both;
 }
 
-.turn-back {
-  animation: backward .38s ease both;
-}
-
-@keyframes forward {
+@keyframes turnForward {
   from {
     opacity: .3;
-    transform: perspective(1400px)
-               rotateY(-9deg)
-               translateX(30px);
+    transform: rotateY(-24deg) translateX(35px);
   }
   to {
     opacity: 1;
-    transform: none;
+    transform: rotateY(0deg) translateX(0);
   }
 }
 
-@keyframes backward {
+@keyframes turnBackward {
   from {
     opacity: .3;
-    transform: perspective(1400px)
-               rotateY(9deg)
-               translateX(-30px);
+    transform: rotateY(24deg) translateX(-35px);
   }
   to {
     opacity: 1;
-    transform: none;
+    transform: rotateY(0deg) translateX(0);
   }
 }
 
-/* Controls only appear when requested */
+/* Hidden reading menu */
 
-#readingMenu {
+#menu {
   position: absolute;
-  z-index: 50;
-  top: max(14px, env(safe-area-inset-top));
+  z-index: 100;
+  top: max(16px, env(safe-area-inset-top));
   left: 50%;
   transform: translateX(-50%);
-  width: max-content;
-  max-width: 95vw;
   display: none;
-  gap: 7px;
-  padding: 9px;
+  gap: 8px;
+  padding: 10px;
+  max-width: 95vw;
+  background: #fff8eaf5;
   border-radius: 25px;
-  background: #fff9eaf5;
-  box-shadow: 0 5px 25px #51442c22;
+  box-shadow: 0 5px 25px #51372125;
 }
 
-#readingMenu.visible {
+#menu.visible {
   display: flex;
 }
 
-#readingMenu button {
+#menu button {
+  padding: 10px 15px;
   background: #e8edd9;
   color: #586844;
-  border-radius: 20px;
-  padding: 10px 13px;
+  border-radius: 18px;
   font-family: 'Patrick Hand', cursive;
-  font-size: 17px;
+  font-size: clamp(15px, 2.5vw, 22px);
 }
 
-#gestureHint {
+#hint {
   position: absolute;
-  bottom: 20px;
+  bottom: max(18px, env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%);
-  z-index: 60;
-  background: #fff9e9ed;
-  color: #72573c;
   padding: 12px 20px;
-  border-radius: 30px;
-  font-family: 'Patrick Hand', cursive;
-  font-size: 18px;
-  text-align: center;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity .4s;
   max-width: 90vw;
+  width: max-content;
+  text-align: center;
+  background: #fff8e9ed;
+  color: #72563b;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 21px;
+  border-radius: 30px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s;
+  z-index: 90;
 }
 
-#gestureHint.visible {
+#hint.visible {
   opacity: 1;
 }
 
-.ending-label {
+.ending {
   position: absolute;
   bottom: 22%;
   left: 10%;
   width: 80%;
-  padding: 13px;
+  padding: 15px;
   text-align: center;
-  background: #fff7e4ed;
-  border-radius: 24px;
-  color: #976d4d;
+  background: #fff7e5ed;
+  color: #976c4c;
+  border-radius: 25px;
   font-family: 'Patrick Hand', cursive;
-  font-size: clamp(22px, 4vmin, 36px);
+  font-size: clamp(25px, 4vmin, 42px);
 }
 
-.simple-panel {
-  width: min(90vw, 420px);
-  text-align: center;
-  padding: 30px;
-  background: #fff8e9;
-  border: 1px solid #ddcaa8;
-  border-radius: 25px;
-}
-
-.simple-panel button {
-  display: block;
-  margin: 15px auto;
-  padding: 12px 24px;
-  background: #e5ecd4;
-  color: #65754e;
-  border-radius: 25px;
-}
-
-#settings, #comingSoon {
+.simple-screen {
   background:
-    linear-gradient(#fff9ebdd, #fff9ebdd),
+    linear-gradient(#fff8e7dd, #fff8e7dd),
     url('images/home.png') center / cover;
 }
 
-@media (max-width: 600px) {
+.panel {
+  width: min(90vw, 460px);
+  padding: 35px;
+  text-align: center;
+  background: #fff8e9;
+  border-radius: 25px;
+}
 
-  .story-caption {
+.panel button {
+  display: block;
+  margin: 15px auto;
+  padding: 14px 25px;
+  border-radius: 25px;
+  background: #e6edd6;
+  color: #60754b;
+}
+
+/* iPad portrait and phone layouts */
+
+@media (orientation: portrait) {
+  .artwork {
+    width: min(100vw, 75dvh);
+    height: min(100dvh, 133.333vw);
+  }
+}
+
+@media (max-width: 500px) {
+  .story-text {
+    font-size: 17px;
     padding: 10px 12px;
-    font-size: 17px;
   }
 
-  .decision {
-    padding: 11px 7px;
-    font-size: 17px;
+  .choice {
+    font-size: 18px;
+    padding: 10px 8px;
   }
 
+  .decisions {
+    gap: 8px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -449,8 +440,6 @@ button:focus-visible {
 </head>
 
 <body>
-
-<!-- HOME -->
 
 <section id="home" class="screen active">
 
@@ -471,38 +460,36 @@ button:focus-visible {
 
 </section>
 
-<!-- AGE SELECTION -->
-
 <section id="ages" class="screen">
 
   <div class="artwork age-art">
 
-    <button class="hotspot back-hotspot"
-      aria-label="Go home"
+    <button class="hotspot back"
+      aria-label="Home"
       onclick="showScreen('home')">
     </button>
 
-    <button class="hotspot settings-hotspot"
+    <button class="hotspot settings"
       aria-label="Settings"
-      onclick="showScreen('settings')">
+      onclick="showScreen('settingsScreen')">
     </button>
 
-    <button class="hotspot age-option age1"
+    <button class="hotspot age age1"
       aria-label="Ages 2 to 4"
       onclick="chooseAge('2-4')">
     </button>
 
-    <button class="hotspot age-option age2"
+    <button class="hotspot age age2"
       aria-label="Ages 5 to 7"
       onclick="chooseAge('5-7')">
     </button>
 
-    <button class="hotspot age-option age3"
+    <button class="hotspot age age3"
       aria-label="Ages 8 to 12"
       onclick="chooseAge('8-12')">
     </button>
 
-    <button class="hotspot age-option age4"
+    <button class="hotspot age age4"
       aria-label="Grown-ups"
       onclick="chooseAge('grownups')">
     </button>
@@ -511,14 +498,12 @@ button:focus-visible {
 
 </section>
 
-<!-- WATERCOLOR LIBRARY -->
-
 <section id="library" class="screen">
 
   <div class="artwork library-art">
 
-    <button class="hotspot back-hotspot"
-      aria-label="Back to age selection"
+    <button class="hotspot back"
+      aria-label="Back"
       onclick="showScreen('ages')">
     </button>
 
@@ -531,24 +516,23 @@ button:focus-visible {
 
 </section>
 
-<!-- STORY READER -->
+<section id="reader" class="screen">
 
-<section id="reader" class="screen"
-  aria-label="Interactive storybook">
+  <div id="book">
 
-  <div id="surroundings"></div>
+    <div id="paper">
 
-  <div id="page">
+      <img id="illustration"
+        draggable="false"
+        alt="Storybook illustration">
 
-    <img id="pageImage"
-      alt="Story illustration"
-      draggable="false">
+      <div id="overlay"></div>
 
-    <div id="pageOverlay"></div>
+    </div>
 
   </div>
 
-  <div id="readingMenu">
+  <div id="menu">
 
     <button onclick="showScreen('library')">
       Library
@@ -568,15 +552,14 @@ button:focus-visible {
 
   </div>
 
-  <div id="gestureHint"></div>
+  <div id="hint"></div>
 
 </section>
 
-<!-- SETTINGS -->
+<section id="settingsScreen"
+  class="screen simple-screen">
 
-<section id="settings" class="screen">
-
-  <div class="simple-panel">
+  <div class="panel">
 
     <h1>Little Settings</h1>
 
@@ -593,11 +576,10 @@ button:focus-visible {
 
 </section>
 
-<!-- OTHER AGE GROUPS -->
+<section id="comingSoon"
+  class="screen simple-screen">
 
-<section id="comingSoon" class="screen">
-
-  <div class="simple-panel">
+  <div class="panel">
 
     <h1>Little stories are growing!</h1>
 
@@ -633,7 +615,7 @@ const pages = {
     image: 'strawberry-03.png',
     painted: true,
     paintedChoices: true,
-    text: 'Pip wanted to pick the very big strawberry. He pushed and pulled with all his might! What should Pip do next?',
+    text: 'Pip wanted to pick the very big strawberry. He pushed and pulled with all his might!',
     choices: [
       {
         label: 'Water the strawberry',
@@ -648,7 +630,7 @@ const pages = {
 
   '04a': {
     image: 'strawberry-04a.png',
-    text: 'Pip watered the strawberry. It grew even bigger! But it was still much too heavy.',
+    text: 'Pip watered the strawberry. It grew even bigger! But it was still too heavy.',
     next: '04b'
   },
 
@@ -735,7 +717,7 @@ const pages = {
 
   '10b': {
     image: 'strawberry-10b.png',
-    text: 'The strawberry was delicious, but Pip missed his friends. What could he do?',
+    text: 'The strawberry was delicious, but Pip missed his friends.',
     choices: [
       {
         label: 'Invite his friends back',
@@ -782,22 +764,21 @@ let hintTimer;
 let renderVersion = 0;
 
 const reader = document.getElementById('reader');
-const page = document.getElementById('page');
-const pageImage = document.getElementById('pageImage');
-const overlay = document.getElementById('pageOverlay');
+const paper = document.getElementById('paper');
+const image = document.getElementById('illustration');
+const overlay = document.getElementById('overlay');
 
 function stopSpeech() {
-
   if ('speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
+    speechSynthesis.cancel();
   }
-
 }
 
 function showScreen(id) {
 
   stopSpeech();
   hideMenu();
+  hideHint();
 
   document.querySelectorAll('.screen')
     .forEach(screen => {
@@ -826,22 +807,32 @@ function startStory() {
   showScreen('reader');
   renderPage();
 
-  showHint('Swipe left to begin your adventure');
+  showHint('Swipe left to open your story');
 
+}
+
+function hideMenu() {
+  document.getElementById('menu')
+    .classList.remove('visible');
+}
+
+function toggleMenu() {
+  document.getElementById('menu')
+    .classList.toggle('visible');
 }
 
 function showHint(message) {
 
-  const hint = document.getElementById('gestureHint');
-
   clearTimeout(hintTimer);
+
+  const hint = document.getElementById('hint');
 
   hint.textContent = message;
   hint.classList.add('visible');
 
   hintTimer = setTimeout(() => {
     hint.classList.remove('visible');
-  }, 2800);
+  }, 2500);
 
 }
 
@@ -849,47 +840,68 @@ function hideHint() {
 
   clearTimeout(hintTimer);
 
-  document.getElementById('gestureHint')
+  document.getElementById('hint')
     .classList.remove('visible');
 
 }
 
-function hideMenu() {
+/* Fit artwork to the actual iPad display */
 
-  document.getElementById('readingMenu')
-    .classList.remove('visible');
+function fitPaper() {
 
-}
+  if (!image.naturalWidth ||
+      !reader.classList.contains('active')) return;
 
-function toggleMenu() {
+  const screenWidth = reader.clientWidth;
+  const screenHeight = reader.clientHeight;
 
-  document.getElementById('readingMenu')
-    .classList.toggle('visible');
+  const imageWidth = image.naturalWidth;
+  const imageHeight = image.naturalHeight;
 
-}
+  const imageRatio = imageWidth / imageHeight;
+  const screenRatio = screenWidth / screenHeight;
 
-/* Fit the complete picture without stretching */
-
-function fitPage() {
-
-  if (!pageImage.naturalWidth) return;
-
-  const width = pageImage.naturalWidth;
-  const height = pageImage.naturalHeight;
-
-  const scale = Math.min(
-    reader.clientWidth / width,
-    reader.clientHeight / height
+  const difference = Math.abs(
+    screenRatio / imageRatio - 1
   );
 
-  page.style.width = width * scale + 'px';
-  page.style.height = height * scale + 'px';
+  // Fill the entire display when proportions
+  // are close enough to avoid obvious distortion.
+
+  if (difference <= .06) {
+
+    paper.style.width = screenWidth + 'px';
+    paper.style.height = screenHeight + 'px';
+
+  } else {
+
+    // Preserve all lettering and illustrations
+    // when the picture has different proportions.
+
+    const scale = Math.min(
+      screenWidth / imageWidth,
+      screenHeight / imageHeight
+    );
+
+    paper.style.width =
+      imageWidth * scale + 'px';
+
+    paper.style.height =
+      imageHeight * scale + 'px';
+
+  }
 
 }
 
-window.addEventListener('resize', fitPage);
+window.addEventListener('resize', fitPaper);
 
-/* Render each illustration as the actual page */
+if (window.visualViewport) {
+  window.visualViewport.addEventListener(
+    'resize', fitPaper
+  );
+}
+
+/* Draw each story page */
 
 function renderPage(direction = 'forward') {
 
@@ -902,52 +914,72 @@ function renderPage(direction = 'forward') {
 
   overlay.replaceChildren();
 
-  pageImage.alt = data.text;
+  image.style.visibility = 'hidden';
+  image.alt = data.text;
 
-  pageImage.onload = () => {
-
-    if (version !== renderVersion) return;
-
-    fitPage();
-
-    document.getElementById('surroundings')
-      .style.backgroundImage =
-      'url("images/' + data.image + '")';
-
-  };
-
-  pageImage.onerror = () => {
+  function loaded() {
 
     if (version !== renderVersion) return;
 
-    page.style.width = 'min(100vw, 500px)';
-    page.style.height = '80dvh';
+    fitPaper();
+    image.style.visibility = 'visible';
 
-    showHint('This illustration could not load.');
-
-  };
-
-  pageImage.src = 'images/' + data.image;
-
-  if (pageImage.complete &&
-      pageImage.naturalWidth) {
-    fitPage();
   }
 
-  // Never repeat text already painted into a page.
+  image.onload = loaded;
+
+  image.onerror = () => {
+
+    if (version !== renderVersion) return;
+
+    image.style.visibility = 'hidden';
+
+    paper.style.width =
+      Math.min(reader.clientWidth, 650) + 'px';
+
+    paper.style.height =
+      reader.clientHeight + 'px';
+
+    showHint('Illustration unavailable: ' + data.image);
+
+    if (data.painted) {
+
+      const fallback = document.createElement('div');
+
+      fallback.className = 'story-text';
+      fallback.textContent = data.text;
+
+      overlay.appendChild(fallback);
+
+    }
+
+    if (data.paintedChoices) {
+
+      overlay.querySelectorAll('.painted-choice')
+        .forEach(button => button.remove());
+
+      addChoices(data.choices);
+
+    }
+
+  };
+
+  image.src = 'images/' + data.image;
+
+  if (image.complete && image.naturalWidth) {
+    loaded();
+  }
 
   if (!data.painted) {
 
-    const caption = document.createElement('div');
+    const words = document.createElement('div');
 
-    caption.className = 'story-caption';
-    caption.textContent = data.text;
+    words.className = 'story-text';
+    words.textContent = data.text;
 
-    overlay.appendChild(caption);
+    overlay.appendChild(words);
 
   }
-
-  // Make the original painted decisions clickable.
 
   if (data.paintedChoices) {
 
@@ -974,72 +1006,46 @@ function renderPage(direction = 'forward') {
 
   } else if (data.choices) {
 
-    const group = document.createElement('div');
-
-    group.className = 'decision-group';
-
-    data.choices.forEach(choice => {
-
-      const button = document.createElement('button');
-
-      button.className = 'decision';
-      button.textContent = choice.label;
-
-      button.onclick = () => goTo(choice.next);
-
-      group.appendChild(button);
-
-    });
-
-    overlay.appendChild(group);
+    addChoices(data.choices);
 
   }
-
-  // Endings are part of the illustrated page.
 
   if (data.ending) {
 
-    const ending = document.createElement('div');
+    const title = document.createElement('div');
 
-    ending.className = 'ending-label';
-    ending.textContent = data.ending;
+    title.className = 'ending';
+    title.textContent = data.ending;
 
-    overlay.appendChild(ending);
+    overlay.appendChild(title);
 
     const group = document.createElement('div');
 
-    group.className = 'decision-group';
+    group.className = 'decisions';
 
-    const again = document.createElement('button');
+    group.appendChild(
+      makeChoice('Read again', startStory)
+    );
 
-    again.className = 'decision';
-    again.textContent = 'Another adventure';
-    again.onclick = startStory;
-
-    const library = document.createElement('button');
-
-    library.className = 'decision';
-    library.textContent = 'Our little library';
-    library.onclick = () => showScreen('library');
-
-    group.appendChild(again);
-    group.appendChild(library);
+    group.appendChild(
+      makeChoice(
+        'Our little library',
+        () => showScreen('library')
+      )
+    );
 
     overlay.appendChild(group);
 
   }
 
-  page.classList.remove(
-    'turn-forward',
-    'turn-back'
-  );
+  paper.classList.remove('forward', 'backward');
 
-  void page.offsetWidth;
+  void paper.offsetWidth;
 
-  page.classList.add(
+  paper.classList.add(
     direction === 'back'
-      ? 'turn-back'
-      : 'turn-forward'
+      ? 'backward'
+      : 'forward'
   );
 
   if (automaticReading) {
@@ -1048,7 +1054,40 @@ function renderPage(direction = 'forward') {
 
 }
 
-/* Story choices and branching */
+function makeChoice(label, action) {
+
+  const button = document.createElement('button');
+
+  button.className = 'choice';
+  button.textContent = label;
+  button.onclick = action;
+
+  return button;
+
+}
+
+function addChoices(choices) {
+
+  const group = document.createElement('div');
+
+  group.className = 'decisions';
+
+  choices.forEach(choice => {
+
+    group.appendChild(
+      makeChoice(
+        choice.label,
+        () => goTo(choice.next)
+      )
+    );
+
+  });
+
+  overlay.appendChild(group);
+
+}
+
+/* Interactive story paths */
 
 function goTo(destination) {
 
@@ -1080,7 +1119,7 @@ function goTo(destination) {
 
   current = destination;
 
-  renderPage('forward');
+  renderPage();
 
 }
 
@@ -1096,9 +1135,7 @@ function nextPage() {
   }
 
   if (data.next) {
-
     goTo(data.next);
-
   }
 
 }
@@ -1121,39 +1158,62 @@ function previousPage() {
 
 }
 
-/* Swipe or drag the actual page */
+/* Natural swipe navigation */
 
-let pointerStartX = 0;
-let pointerStartY = 0;
-let tracking = false;
+let startX = 0;
+let startY = 0;
 let activePointer = null;
+let dragging = false;
 
 reader.addEventListener('pointerdown', event => {
 
   if (event.target.closest('button')) return;
-
   if (!event.isPrimary) return;
 
-  pointerStartX = event.clientX;
-  pointerStartY = event.clientY;
+  startX = event.clientX;
+  startY = event.clientY;
 
-  tracking = true;
   activePointer = event.pointerId;
+  dragging = true;
 
   reader.setPointerCapture(event.pointerId);
 
 });
 
-reader.addEventListener('pointerup', event => {
+reader.addEventListener('pointermove', event => {
 
-  if (!tracking ||
+  if (!dragging ||
       event.pointerId !== activePointer) return;
 
-  tracking = false;
+  const dx = event.clientX - startX;
+  const dy = event.clientY - startY;
+
+  if (Math.abs(dx) > 12 &&
+      Math.abs(dx) > Math.abs(dy)) {
+
+    const amount = Math.max(
+      -12, Math.min(12, dx / 30)
+    );
+
+    paper.style.transform =
+      'rotateY(' + amount + 'deg)';
+
+  }
+
+});
+
+reader.addEventListener('pointerup', event => {
+
+  if (!dragging ||
+      event.pointerId !== activePointer) return;
+
+  dragging = false;
   activePointer = null;
 
-  const dx = event.clientX - pointerStartX;
-  const dy = event.clientY - pointerStartY;
+  paper.style.transform = '';
+
+  const dx = event.clientX - startX;
+  const dy = event.clientY - startY;
 
   if (Math.abs(dx) > 45 &&
       Math.abs(dx) > Math.abs(dy)) {
@@ -1168,11 +1228,9 @@ reader.addEventListener('pointerup', event => {
 
   }
 
-  // Tap near the top to reveal hidden controls.
-
   if (Math.abs(dx) < 12 &&
       Math.abs(dy) < 12 &&
-      event.clientY < reader.clientHeight * .16) {
+      event.clientY < reader.clientHeight * .15) {
 
     toggleMenu();
 
@@ -1182,35 +1240,30 @@ reader.addEventListener('pointerup', event => {
 
 reader.addEventListener('pointercancel', () => {
 
-  tracking = false;
+  dragging = false;
   activePointer = null;
+  paper.style.transform = '';
 
 });
 
-/* Computer keyboard controls */
+/* Desktop testing controls */
 
 document.addEventListener('keydown', event => {
 
   if (!reader.classList.contains('active')) return;
 
   if (event.key === 'ArrowRight') {
-
     event.preventDefault();
     nextPage();
-
   }
 
   if (event.key === 'ArrowLeft') {
-
     event.preventDefault();
     previousPage();
-
   }
 
   if (event.key === 'Escape') {
-
     toggleMenu();
-
   }
 
 });
@@ -1235,7 +1288,8 @@ function readAloud() {
   if (data.choices) {
 
     words += ' What would you choose? ' +
-      data.choices.map(choice => choice.label)
+      data.choices
+        .map(choice => choice.label)
         .join('. Or, ');
 
   }
@@ -1247,7 +1301,7 @@ function readAloud() {
   speech.rate = .85;
   speech.pitch = 1.05;
 
-  window.speechSynthesis.speak(speech);
+  speechSynthesis.speak(speech);
 
 }
 
@@ -1262,7 +1316,7 @@ function toggleVoice() {
 
 }
 
-/* Prepare illustrations in advance */
+/* Preload all existing artwork */
 
 const preparedImages = [];
 
