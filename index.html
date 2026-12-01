@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Lora:wght@400;600&display=swap" rel="stylesheet">
 
 <style>
+
 :root {
   --ink: #69492f;
   --cream: #fff8e8;
@@ -219,10 +220,9 @@ button:focus-visible {
   height: 24%;
 }
 
-.snail-available {
+.snail-available,
+.teddy-available {
   position: absolute;
-  left: 58.5%;
-  top: 41.4%;
   width: 22%;
   height: 3.9%;
   background: linear-gradient(
@@ -242,6 +242,16 @@ button:focus-visible {
   transform: rotate(-1deg);
   pointer-events: none;
   z-index: 4;
+}
+
+.snail-available {
+  left: 58.5%;
+  top: 41.4%;
+}
+
+.teddy-available {
+  left: 23%;
+  top: 64%;
 }
 
 /* STORY READER */
@@ -509,6 +519,10 @@ button:focus-visible {
   font-size: 22px;
 }
 
+#missing-name {
+  overflow-wrap: anywhere;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0s !important;
@@ -603,6 +617,10 @@ button:focus-visible {
       Read Now
     </div>
 
+    <div class="teddy-available">
+      Read Now
+    </div>
+
     <button class="hotspot back-hotspot"
             aria-label="Back"
             onclick="showScreen('ages')">
@@ -620,7 +638,7 @@ button:focus-visible {
 
     <button class="hotspot book-teddy"
             aria-label="Maple's Missing Teddy"
-            onclick="comingSoon()">
+            onclick="startStory('teddy')">
     </button>
 
     <button class="hotspot book-teacup"
@@ -759,7 +777,8 @@ button:focus-visible {
 <script>
 
 /* =========================================
-   LITTLE CHAPTERS STORY COLLECTION
+   LITTLE CHAPTERS
+   COMPLETE THREE STORY COLLECTION
    ========================================= */
 
 const stories = {
@@ -883,6 +902,11 @@ const stories = {
 
   },
 
+  /* =====================================
+     STORY TWO
+     THE SNAIL WHO WAS ALWAYS LATE
+     ===================================== */
+
   snail: {
 
     title: "The Snail Who Was Always Late",
@@ -1000,6 +1024,165 @@ const stories = {
 
     }
 
+  },
+
+  /* =====================================
+     STORY THREE
+     MAPLE'S MISSING TEDDY
+     ===================================== */
+
+  teddy: {
+
+    title: "Maple's Missing Teddy",
+
+    pages: {
+
+      cover: {
+        image: "teddy-cover.png",
+        panel: 1,
+        text: "Maple's Missing Teddy.",
+        next: "01"
+      },
+
+      "01": {
+        image: "teddy-01.png",
+        panel: 2,
+        text: "Maple woke up with a big, happy stretch. It was a cozy morning, and she couldn't wait to cuddle with her teddy. But when she looked in her bed, Teddy was gone!",
+        next: "02"
+      },
+
+      "02": {
+        image: "teddy-02.png",
+        panel: 3,
+        text: "Oh no! Maple said. Where could Teddy be? Maybe I can find him!",
+        next: "03"
+      },
+
+      "03": {
+        image: "teddy-03.png",
+        panel: 4,
+        text: "Maple decided to start searching. Where should she look first?",
+        paintedChoices: true,
+        regions: [
+          [.04, .35, .45, .62],
+          [.51, .35, .46, .62]
+        ],
+        choices: [
+          ["Look in her bedroom", "04"],
+          ["Check the playhouse", "10"]
+        ]
+      },
+
+      "04": {
+        image: "teddy-04.png",
+        panel: 5,
+        text: "Maple looked all around her bedroom. She checked under the pillow, in the blanket, and even in her toy basket. But Teddy wasn't there.",
+        next: "05"
+      },
+
+      "05": {
+        image: "teddy-05.png",
+        panel: 6,
+        text: "Still determined, Maple thought, where else could he be? What should she do next?",
+        paintedChoices: true,
+        regions: [
+          [.03, .35, .46, .63],
+          [.51, .35, .46, .63]
+        ],
+        choices: [
+          ["Look in the living room", "06"],
+          ["Check the garden", "07"]
+        ]
+      },
+
+      "06": {
+        image: "teddy-06.png",
+        panel: 7,
+        text: "Maple searched the living room. She looked on the couch, behind a cushion, and in her favorite reading chair. But Teddy still wasn't there.",
+        next: "08"
+      },
+
+      "07": {
+        image: "teddy-07.png",
+        panel: 8,
+        text: "Maple searched the garden. She looked by the flower pots, under the bench, and near the little tree. Still no Teddy.",
+        next: "08"
+      },
+
+      "08": {
+        image: "teddy-08.png",
+        panel: 9,
+        text: "Maple sat for a moment, feeling a little sad. Maybe I missed something. Or maybe someone saw Teddy! What should Maple do now?",
+        paintedChoices: true,
+        regions: [
+          [.41, .60, .28, .39],
+          [.70, .60, .28, .39]
+        ],
+        choices: [
+          ["Ask a friend for help", "09"],
+          ["Look again more carefully", "14"]
+        ]
+      },
+
+      "09": {
+        image: "teddy-09.png",
+        panel: 10,
+        text: "Maple decided to ask her friend, Pip the Bunny, for help. Hi, Pip! Have you seen my Teddy? Pip thought for a moment. I think I saw something in the playhouse earlier!",
+        next: "10"
+      },
+
+      "10": {
+        image: "teddy-10.png",
+        panel: 11,
+        text: "Maple hurried to the playhouse and peered inside. There he was! Teddy was sitting on a little blanket, just as cozy as could be!",
+        next: "11"
+      },
+
+      "11": {
+        image: "teddy-11.png",
+        panel: 12,
+        text: "Maple giggled. You were here all along! She gave Teddy a big hug. It's good to have you back!",
+        next: "12"
+      },
+
+      "12": {
+        image: "teddy-12.png",
+        panel: 13,
+        text: "The End. Would you like to see a different ending?",
+        paintedChoices: true,
+        regions: [
+          [.06, .49, .43, .48],
+          [.51, .49, .45, .48]
+        ],
+        choices: [
+          ["Yes! Let's try another choice", "@restart"],
+          ["No, I'm happy with this ending", "@library"]
+        ]
+      },
+
+      "13": {
+        image: "teddy-13.png",
+        panel: 14,
+        text: "This time, Maple looked again more carefully. She noticed a little corner of blue fabric sticking out from under the couch. She reached in and pulled. Teddy!",
+        next: "15"
+      },
+
+      "14": {
+        image: "teddy-14.png",
+        panel: 15,
+        text: "This time, when Maple searched the garden, she heard a soft rustle by the bush. There was Teddy! He had fallen out of the playhouse onto the grass! Maple scooped him up with a relieved smile.",
+        next: "15"
+      },
+
+      "15": {
+        image: "teddy-15.png",
+        panel: 16,
+        text: "No matter where he was, Teddy always found his way back to Maple. Somehow, it's even nicer to cuddle when you've had to search a little!",
+        ending: true
+      }
+
+    }
+
   }
 
 };
@@ -1013,6 +1196,7 @@ let activeStory = "strawberry";
 let current = "cover";
 let pageHistory = [];
 let turning = false;
+let loading = false;
 let gesture = null;
 let narration = false;
 let animations = true;
@@ -1062,6 +1246,7 @@ function showScreen(name) {
 
     gesture = null;
     turning = false;
+    loading = false;
 
     paper.style.transform = "";
 
@@ -1117,10 +1302,78 @@ function showToast(message) {
 
 
 /* =========================================
-   IMAGE LOADING
+   IMAGE PATHS
    ========================================= */
 
-function loadImage(filename) {
+function imagePaths(filename, data) {
+
+  if (filename.startsWith("snail-")) {
+
+    return [
+      "images/snail-pages/" + filename,
+      "snail-pages/" + filename,
+      "images/" + filename
+    ];
+
+  }
+
+  if (filename.startsWith("teddy-")) {
+
+    const folders = [
+      "images/teddy-pages/",
+      "teddy-pages/",
+      "images/teddy-watercolor-pages/teddy-pages/",
+      "teddy-watercolor-pages/teddy-pages/",
+      "images/"
+    ];
+
+    const panel = data && data.panel;
+
+    const names = [filename];
+
+    if (panel) {
+
+      const number =
+        String(panel).padStart(2, "0");
+
+      names.push(
+        "page-" + number + ".png",
+        "page_" + number + ".png",
+        "page" + number + ".png",
+        "maple-" + number + ".png",
+        "maple-page-" + number + ".png",
+        number + ".png"
+      );
+
+    }
+
+    if (filename === "teddy-cover.png") {
+
+      names.push(
+        "cover.png",
+        "maple-cover.png"
+      );
+
+    }
+
+    return folders.flatMap(folder =>
+      names.map(name => folder + name)
+    );
+
+  }
+
+  return [
+    "images/" + filename
+  ];
+
+}
+
+
+/* =========================================
+   IMAGE LOADING AND PRELOADING
+   ========================================= */
+
+function loadImage(filename, data) {
 
   if (imageCache.has(filename)) {
 
@@ -1132,15 +1385,8 @@ function loadImage(filename) {
 
     const picture = new Image();
 
-    const candidates = filename.startsWith("snail-")
-      ? [
-          "images/snail-pages/" + filename,
-          "snail-pages/" + filename,
-          "images/" + filename
-        ]
-      : [
-          "images/" + filename
-        ];
+    const candidates =
+      imagePaths(filename, data);
 
     let attempt = 0;
 
@@ -1156,7 +1402,7 @@ function loadImage(filename) {
 
       } else {
 
-        reject(candidates.join(" or "));
+        reject(candidates[0]);
 
       }
 
@@ -1183,7 +1429,8 @@ function preloadStory(storyName) {
   Object.values(stories[storyName].pages)
     .forEach(page => {
 
-      loadImage(page.image).catch(() => {});
+      loadImage(page.image, page)
+        .catch(() => {});
 
     });
 
@@ -1204,9 +1451,12 @@ function startStory(storyName) {
   current = "cover";
   pageHistory = [];
   turning = false;
+  loading = false;
   gesture = null;
 
   paper.style.transform = "";
+
+  menu.classList.remove("visible");
 
   book.querySelectorAll(".turning-sheet")
     .forEach(sheet => sheet.remove());
@@ -1275,11 +1525,14 @@ function positionControls(left, top, width, height) {
 
   if (text) {
 
-    text.style.left = left + width * .07 + "px";
+    text.style.left =
+      left + width * .07 + "px";
 
-    text.style.top = top + height * .03 + "px";
+    text.style.top =
+      top + height * .03 + "px";
 
-    text.style.width = width * .86 + "px";
+    text.style.width =
+      width * .86 + "px";
 
   }
 
@@ -1288,7 +1541,26 @@ function positionControls(left, top, width, height) {
 
   paintedButtons.forEach((button, index) => {
 
-    if (activeStory === "snail") {
+    /* Maple has individual illustrated
+       button positions for each decision. */
+
+    if (data.regions && data.regions[index]) {
+
+      const region = data.regions[index];
+
+      button.style.left =
+        left + width * region[0] + "px";
+
+      button.style.top =
+        top + height * region[1] + "px";
+
+      button.style.width =
+        width * region[2] + "px";
+
+      button.style.height =
+        height * region[3] + "px";
+
+    } else if (activeStory === "snail") {
 
       button.style.left =
         left + width * (
@@ -1376,6 +1648,8 @@ async function renderPage() {
 
   const data = pageData();
 
+  loading = true;
+
   stopNarration();
 
   overlay.innerHTML = "";
@@ -1386,7 +1660,8 @@ async function renderPage() {
 
   try {
 
-    const picture = await loadImage(data.image);
+    const picture =
+      await loadImage(data.image, data);
 
     if (version !== renderVersion) return false;
 
@@ -1398,7 +1673,8 @@ async function renderPage() {
 
     if (illustration.decode) {
 
-      await illustration.decode().catch(() => {});
+      await illustration.decode()
+        .catch(() => {});
 
     }
 
@@ -1415,21 +1691,24 @@ async function renderPage() {
 
     missing.style.display = "flex";
 
+    loading = false;
+
     return false;
 
   }
 
 
   /* =====================================
-     RESTORE MISSING STRAWBERRY TEXT
+     STRAWBERRY STORY TEXT
 
-     The cover and pages 01, 02 and 03
-     already contain illustrated text.
+     The first four illustrations contain
+     their own printed story text.
 
-     All other strawberry pages receive
-     their story text directly over the art.
+     Other strawberry pages receive
+     their original HTML text overlays.
 
-     Sunny's pages already contain text.
+     Sunny and Maple already have their
+     story text printed in the artwork.
      ===================================== */
 
   const printedStrawberryPages = [
@@ -1456,13 +1735,16 @@ async function renderPage() {
   }
 
 
-  /* INTERACTIVE DECISIONS */
+  /* =====================================
+     INTERACTIVE STORY DECISIONS
+     ===================================== */
 
   if (data.choices) {
 
     if (
       data.paintedChoices ||
-      activeStory === "snail"
+      activeStory === "snail" ||
+      activeStory === "teddy"
     ) {
 
       data.choices.forEach(choice => {
@@ -1520,7 +1802,9 @@ async function renderPage() {
   }
 
 
-  /* STORY ENDINGS */
+  /* =====================================
+     STORY ENDINGS
+     ===================================== */
 
   if (data.ending) {
 
@@ -1554,6 +1838,8 @@ async function renderPage() {
   }
 
   fitArtwork();
+
+  loading = false;
 
   if (narration) {
 
@@ -1591,6 +1877,8 @@ function createTurningSheet() {
 
         element.style.inset = "0";
 
+        element.style.pointerEvents = "none";
+
       }
 
       if (element.id === "missing") {
@@ -1620,7 +1908,7 @@ function createTurningSheet() {
 
 async function turnTo(destination, direction) {
 
-  if (turning) return false;
+  if (turning || loading) return false;
 
   if (!stories[activeStory].pages[destination]) {
 
@@ -1639,7 +1927,7 @@ async function turnTo(destination, direction) {
 
   try {
 
-    await loadImage(nextData.image);
+    await loadImage(nextData.image, nextData);
 
   } catch {
 
@@ -1670,7 +1958,10 @@ async function turnTo(destination, direction) {
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
-  const animate = animations && !reduced;
+  const animate =
+    animations &&
+    !reduced &&
+    typeof paper.animate === "function";
 
   const sheet = animate
     ? createTurningSheet()
@@ -1776,7 +2067,37 @@ async function turnTo(destination, direction) {
 
 async function choosePath(destination) {
 
-  if (turning) return;
+  if (turning || loading) return;
+
+  if (destination === "@restart") {
+
+    restartStory();
+
+    return;
+
+  }
+
+  if (destination === "@library") {
+
+    showScreen("library");
+
+    return;
+
+  }
+
+  /* Maple's careful-search ending depends
+     on the place the reader searched. */
+
+  if (
+    activeStory === "teddy" &&
+    current === "08" &&
+    destination === "14" &&
+    pageHistory.includes("06")
+  ) {
+
+    destination = "13";
+
+  }
 
   const previous = current;
 
@@ -1798,7 +2119,7 @@ async function choosePath(destination) {
 
 function turnForward() {
 
-  if (turning) return;
+  if (turning || loading) return;
 
   const data = pageData();
 
@@ -1820,7 +2141,7 @@ function turnForward() {
 
 async function turnBackward() {
 
-  if (turning) return;
+  if (turning || loading) return;
 
   if (!pageHistory.length) {
 
@@ -1858,7 +2179,7 @@ reader.addEventListener("pointerdown", event => {
 
   if (event.target.closest("button")) return;
 
-  if (turning || !event.isPrimary) return;
+  if (turning || loading || !event.isPrimary) return;
 
   gesture = {
 
