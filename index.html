@@ -910,5 +910,198 @@ preload.forEach(filename => {
 
 </script>
 
+
+<style>
+#story.active {
+  background: #faf5e8;
+  padding: 12px;
+  justify-content: center;
+}
+
+.reader-toolbar {
+  max-width: 510px;
+  margin-bottom: 8px;
+}
+
+.reader-title {
+  display: none;
+}
+
+.book-page {
+  width: min(100%, 510px);
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.illustration {
+  width: 100%;
+  height: auto;
+  max-height: 75dvh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.page-decoration,
+.page-number {
+  display: none;
+}
+
+.story-words {
+  font-family: Georgia, serif;
+  font-size: 21px;
+  line-height: 1.5;
+  color: #59432e;
+  padding: 15px 12px;
+}
+
+.next-page {
+  background: transparent;
+  color: #79664b;
+  font-family: Georgia, serif;
+  font-size: 19px;
+}
+
+.artwork-wrapper {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: auto;
+}
+
+.painted-choice {
+  position: absolute;
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.painted-choice:hover,
+.painted-choice:focus-visible {
+  outline: 3px solid #a4b581;
+  background: #ffffff18;
+}
+
+.choice-left {
+  left: 3%;
+  top: 74%;
+  width: 46%;
+  height: 21%;
+}
+
+.choice-right {
+  left: 51%;
+  top: 74%;
+  width: 46%;
+  height: 21%;
+}
+
+.choices {
+  gap: 10px;
+}
+
+.choice {
+  background: #f4ead2;
+  font-family: Georgia, serif;
+  border: 1px solid #d5c39c;
+}
+
+.choice img {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+
+@media (max-width: 480px) {
+  .illustration {
+    max-height: 73dvh;
+  }
+
+  .story-words {
+    font-size: 19px;
+  }
+}
+</style>
+
+<script>
+
+// Work around the two missing illustrations.
+pages.cover.next = '02';
+
+pages['04a'].next = '04b';
+
+pages['04a'].text =
+  'Pip watered the strawberry. But it was still too heavy! Perhaps Poppy could help.';
+
+// Keep the story available for reading aloud.
+const originalRenderPage = renderPage;
+
+renderPage = function() {
+
+  originalRenderPage();
+
+  const image = document.getElementById('storyImage');
+  const words = document.getElementById('storyWords');
+  const actions = document.getElementById('storyActions');
+
+  document.querySelectorAll('.painted-choice')
+    .forEach(button => button.remove());
+
+  if (!image.parentElement.classList.contains('artwork-wrapper')) {
+
+    const wrapper = document.createElement('div');
+
+    wrapper.className = 'artwork-wrapper';
+
+    image.parentElement.insertBefore(wrapper, image);
+
+    wrapper.appendChild(image);
+
+  }
+
+  const wrapper = image.parentElement;
+
+  // Page 3 already contains its own story and choices.
+  if (currentPage === '03') {
+
+    words.hidden = true;
+    actions.innerHTML = '';
+    image.onclick = null;
+
+    const left = document.createElement('button');
+
+    left.className = 'painted-choice choice-left';
+
+    left.setAttribute(
+      'aria-label',
+      'Water the strawberry'
+    );
+
+    left.onclick = () => goTo('04a');
+
+    const right = document.createElement('button');
+
+    right.className = 'painted-choice choice-right';
+
+    right.setAttribute(
+      'aria-label',
+      'Ask a friend for help'
+    );
+
+    right.onclick = () => goTo('04b');
+
+    wrapper.appendChild(left);
+    wrapper.appendChild(right);
+
+  }
+
+};
+
+</script>
+
 </body>
 </html>
