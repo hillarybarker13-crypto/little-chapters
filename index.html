@@ -1457,5 +1457,502 @@ filenames.forEach(filename => {
 
 </script>
 
+
+<style>
+
+/* LITTLE CHAPTERS — WATERCOLOR PAPER */
+
+:root {
+  --storybook-paper: 
+    radial-gradient(ellipse at 5% 8%, #dce6c777, transparent 40%),
+    radial-gradient(ellipse at 95% 90%, #edc9b955, transparent 40%),
+    radial-gradient(ellipse at 90% 5%, #f2dfa355, transparent 35%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.12'/%3E%3C/svg%3E"),
+    #fcf6e8;
+}
+
+#reader {
+  background: var(--storybook-paper);
+  perspective: 2000px;
+}
+
+#book {
+  width: 100vw;
+  height: 100dvh;
+  background: var(--storybook-paper);
+  perspective: 2000px;
+  isolation: isolate;
+}
+
+#paper {
+  background: var(--storybook-paper);
+  transform-style: preserve-3d;
+}
+
+/* Remove the duplicated background pictures */
+
+#sceneBackground {
+  display: none !important;
+}
+
+#illustration {
+  filter: none;
+  border: none;
+  box-shadow: none;
+}
+
+/* Gentle storybook lettering */
+
+.story-text {
+  background: #fff8e9e8;
+  border-radius: 35% 20% 30% 18% / 15% 25% 20% 30%;
+  box-shadow: none;
+  padding: 14px 26px;
+  max-width: 85%;
+  line-height: 1.5;
+}
+
+/* Whimsical decision buttons */
+
+.decisions {
+  width: 82%;
+  gap: 18px;
+  bottom: 5%;
+}
+
+.choice {
+  flex: 0 1 38%;
+  border: 2px solid #c3ab7d;
+  background: #fff2dceF;
+  border-radius: 23px 18px 25px 17px;
+  box-shadow: 0 3px 5px #70503522;
+  padding: 13px 18px;
+}
+
+.choice:nth-child(2) {
+  background: #e5edcfef;
+  border-color: #a3b18a;
+}
+
+/* Replace the old swipe animation */
+
+#paper.forward,
+#paper.backward {
+  animation: none !important;
+}
+
+/* The turning sheet */
+
+.turning-sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform;
+  background: var(--storybook-paper);
+}
+
+.turning-sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #50371933,
+    transparent 25%,
+    #ffffff22 70%,
+    #51371933
+  );
+  pointer-events: none;
+}
+
+.page-corner {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 38px;
+  height: 38px;
+  z-index: 20;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    transparent 49%,
+    #e2d4b5 50%,
+    #fff9eb 85%
+  );
+  filter: drop-shadow(-2px -2px 2px #50371922);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turning-sheet {
+    display: none;
+  }
+}
+
+</style>
+
+<script>
+
+/* NEW STORYBOOK PAGE TURN ENGINE */
+
+(function () {
+
+  const readerElement =
+    document.getElementById('reader');
+
+  const bookElement =
+    document.getElementById('book');
+
+  const paperElement =
+    document.getElementById('paper');
+
+  let turning = false;
+  let gesture = null;
+
+  /* Keep illustrations at their original proportions */
+
+  fitArtwork = function () {
+
+    if (!imageReady || !image.naturalWidth) return;
+
+    if (!readerElement.classList.contains('active')) return;
+
+    const w = bookElement.clientWidth;
+    const h = bookElement.clientHeight;
+
+    const iw = image.naturalWidth;
+    const ih = image.naturalHeight;
+
+    const scale = Math.min(w / iw, h / ih);
+
+    const dw = iw * scale;
+    const dh = ih * scale;
+
+    const left = (w - dw) / 2;
+    const top = (h - dh) / 2;
+
+    image.style.width = dw + 'px';
+    image.style.height = dh + 'px';
+    image.style.left = left + 'px';
+    image.style.top = top + 'px';
+
+    background.style.backgroundImage = 'none';
+
+    overlay.querySelectorAll('.painted-choice')
+      .forEach((button, index) => {
+
+        button.style.left =
+          left + dw * (index === 0 ? .03 : .51) + 'px';
+
+        button.style.top =
+          top + dh * .74 + 'px';
+
+        button.style.width =
+          dw * .46 + 'px';
+
+        button.style.height =
+          dh * .21 + 'px';
+
+      });
+
+  };
+
+  window.addEventListener('resize', fitArtwork);
+
+  /* Add a small folded paper corner */
+
+  const corner = document.createElement('div');
+
+  corner.className = 'page-corner';
+
+  bookElement.appendChild(corner);
+
+  function updateCorner() {
+
+    const data = pages[current];
+
+    corner.style.display =
+      data.next && !data.choices ? 'block' : 'none';
+
+  }
+
+  const originalRender = renderPage;
+
+  renderPage = function (direction) {
+
+    originalRender(direction);
+    updateCorner();
+
+  };
+
+  /* Create a copy of the outgoing page */
+
+  function createTurningSheet() {
+
+    const sheet = paperElement.cloneNode(true);
+
+    sheet.removeAttribute('id');
+
+    sheet.querySelectorAll('[id]').forEach(element => {
+
+      const oldId = element.id;
+
+      if (oldId === 'illustration') {
+        element.style.position = 'absolute';
+        element.style.objectFit = 'contain';
+        element.style.display = 'block';
+      }
+
+      if (oldId === 'overlay') {
+        element.style.position = 'absolute';
+        element.style.inset = '0';
+      }
+
+      if (oldId === 'sceneBackground') {
+        element.style.display = 'none';
+      }
+
+      element.removeAttribute('id');
+
+    });
+
+    sheet.className = 'turning-sheet';
+    sheet.setAttribute('aria-hidden', 'true');
+    sheet.inert = true;
+
+    bookElement.appendChild(sheet);
+
+    return sheet;
+
+  }
+
+  function turnPage(direction) {
+
+    if (turning) return;
+
+    const data = pages[current];
+
+    if (direction === 'forward' && data.choices) {
+
+      showHint('Choose your adventure first');
+      return;
+
+    }
+
+    if (direction === 'forward' && !data.next) return;
+
+    if (direction === 'back' && !pageHistory.length) {
+
+      showScreen('library');
+      return;
+
+    }
+
+    turning = true;
+
+    const sheet = createTurningSheet();
+
+    const forward = direction === 'forward';
+
+    sheet.style.transformOrigin =
+      forward ? 'left center' : 'right center';
+
+    if (forward) {
+      nextPage();
+    } else {
+      previousPage();
+    }
+
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    const animation = sheet.animate([
+
+      {
+        transform: 'rotateY(0deg)',
+        opacity: 1
+      },
+
+      {
+        transform: forward
+          ? 'rotateY(-45deg)'
+          : 'rotateY(45deg)',
+        opacity: 1,
+        offset: .4
+      },
+
+      {
+        transform: forward
+          ? 'rotateY(-90deg)'
+          : 'rotateY(90deg)',
+        opacity: .9,
+        offset: .8
+      },
+
+      {
+        transform: forward
+          ? 'rotateY(-105deg)'
+          : 'rotateY(105deg)',
+        opacity: 0
+      }
+
+    ], {
+
+      duration: reducedMotion ? 0 : 850,
+      easing: 'cubic-bezier(.25,.6,.35,1)',
+      fill: 'forwards'
+
+    });
+
+    animation.onfinish = function () {
+
+      sheet.remove();
+      turning = false;
+
+    };
+
+    animation.oncancel = function () {
+
+      sheet.remove();
+      turning = false;
+
+    };
+
+  }
+
+  /* Drag the paper with your finger or mouse */
+
+  readerElement.addEventListener(
+    'pointerdown',
+    function (event) {
+
+      if (event.target.closest('button')) return;
+
+      event.stopImmediatePropagation();
+
+      if (turning || !event.isPrimary) return;
+
+      gesture = {
+        x: event.clientX,
+        y: event.clientY,
+        id: event.pointerId
+      };
+
+      readerElement.setPointerCapture(event.pointerId);
+
+    },
+    true
+  );
+
+  readerElement.addEventListener(
+    'pointermove',
+    function (event) {
+
+      if (!gesture || gesture.id !== event.pointerId) return;
+
+      event.stopImmediatePropagation();
+
+      const dx = event.clientX - gesture.x;
+      const dy = event.clientY - gesture.y;
+
+      if (Math.abs(dx) < 15) return;
+      if (Math.abs(dy) > Math.abs(dx)) return;
+
+      if (dx < 0 && !pages[current].next) return;
+
+      const rotation = Math.max(
+        -25,
+        Math.min(25, dx / 12)
+      );
+
+      paperElement.style.transformOrigin =
+        dx < 0 ? 'left center' : 'right center';
+
+      paperElement.style.transform =
+        'rotateY(' + rotation + 'deg)';
+
+    },
+    true
+  );
+
+  readerElement.addEventListener(
+    'pointerup',
+    function (event) {
+
+      if (!gesture || gesture.id !== event.pointerId) return;
+
+      event.stopImmediatePropagation();
+
+      const dx = event.clientX - gesture.x;
+      const dy = event.clientY - gesture.y;
+
+      gesture = null;
+
+      paperElement.style.transform = '';
+
+      if (Math.abs(dx) > 55 &&
+          Math.abs(dx) > Math.abs(dy)) {
+
+        turnPage(dx < 0 ? 'forward' : 'back');
+
+      } else if (
+        Math.abs(dx) < 12 &&
+        Math.abs(dy) < 12 &&
+        event.clientY < readerElement.clientHeight * .15
+      ) {
+
+        toggleMenu();
+
+      }
+
+    },
+    true
+  );
+
+  readerElement.addEventListener(
+    'pointercancel',
+    function () {
+
+      gesture = null;
+      paperElement.style.transform = '';
+
+    },
+    true
+  );
+
+  /* Keyboard navigation for computer testing */
+
+  document.addEventListener(
+    'keydown',
+    function (event) {
+
+      if (!readerElement.classList.contains('active')) return;
+
+      if (event.key === 'ArrowRight' ||
+          event.key === 'ArrowLeft') {
+
+        event.preventDefault();
+        event.stopImmediatePropagation();
+
+        turnPage(
+          event.key === 'ArrowRight'
+            ? 'forward'
+            : 'back'
+        );
+
+      }
+
+    },
+    true
+  );
+
+})();
+
+</script>
+
 </body>
 </html>
