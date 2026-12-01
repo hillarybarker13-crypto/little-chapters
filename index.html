@@ -1954,5 +1954,481 @@ filenames.forEach(filename => {
 
 </script>
 
+
+<style>
+/* LITTLE CHAPTERS — TWO BOOK LIBRARY */
+
+#library .artwork {
+  background-image: none;
+  background: var(--storybook-paper, #fcf6e8);
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.lc-library-title {
+  text-align: center;
+  font-family: 'Patrick Hand', cursive;
+  font-size: clamp(32px, 6vmin, 60px);
+  color: #76543b;
+  margin: 5vh 0 0;
+}
+
+.lc-library-subtitle {
+  text-align: center;
+  font-family: 'Patrick Hand', cursive;
+  color: #84936a;
+  font-size: 22px;
+  margin: 8px 0 25px;
+}
+
+.lc-bookshelf {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 5vw, 60px);
+  width: min(85%, 780px);
+  margin: 0 auto;
+  padding: 15px 0 50px;
+}
+
+.lc-book {
+  background: transparent;
+  padding: 0;
+  color: #634831;
+  transition: transform .25s ease;
+}
+
+.lc-book:hover {
+  transform: translateY(-5px);
+}
+
+.lc-book img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  border-radius: 5px 12px 12px 5px;
+  box-shadow: 4px 7px 0 #d7c7a6,
+              8px 12px 20px #72543b22;
+}
+
+.lc-book-name {
+  display: block;
+  font-family: 'Patrick Hand', cursive;
+  font-size: clamp(18px, 3vmin, 28px);
+  margin-top: 18px;
+}
+
+.lc-book-detail {
+  display: block;
+  color: #85936c;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 17px;
+  margin-top: 5px;
+}
+
+.lc-library-back {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  background: #fff9eb;
+  border: 1px solid #d7c5a3;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  color: #76543b;
+  font-size: 25px;
+}
+
+.lc-decoration {
+  text-align: center;
+  color: #8b9a70;
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+@media (orientation: landscape) {
+  .lc-bookshelf {
+    width: min(65%, 650px);
+  }
+
+  .lc-book img {
+    max-height: 58dvh;
+  }
+}
+</style>
+
+<script>
+
+(function () {
+
+  /* SAVE OUR ORIGINAL STRAWBERRY STORY */
+
+  const strawberryStory = { ...pages };
+
+  let activeStory = 'strawberry';
+
+  /* SUNNY'S COMPLETE INTERACTIVE ADVENTURE */
+
+  const snailStory = {
+
+    cover: {
+      image: 'snail-cover.png',
+      painted: true,
+      text: 'The Snail Who Was Always Late.',
+      next: '01'
+    },
+
+    '01': {
+      image: 'snail-01.png',
+      painted: true,
+      text: 'Sunny was kind, but he was always late.',
+      next: 'invitation'
+    },
+
+    invitation: {
+      image: 'snail-invitation.png',
+      painted: true,
+      text: 'One morning, Sunny received an invitation to a picnic with his friends!',
+      next: '02'
+    },
+
+    '02': {
+      image: 'snail-02.png',
+      painted: true,
+      paintedChoices: true,
+      text: 'Sunny came across two different paths. Which way should he go?',
+      choices: [
+        {
+          label: 'Take the woods path',
+          next: '03a'
+        },
+        {
+          label: 'Follow the flower path',
+          next: '03b'
+        }
+      ]
+    },
+
+    '03a': {
+      image: 'snail-03a.png',
+      painted: true,
+      text: 'Sunny took the shortcut through the woods. It was dark but beautiful!',
+      next: '04'
+    },
+
+    '03b': {
+      image: 'snail-03b.png',
+      painted: true,
+      text: 'Sunny followed the flower path. He stopped to smell the lovely flowers.',
+      next: '04'
+    },
+
+    '04': {
+      image: 'snail-04.png',
+      painted: true,
+      paintedChoices: true,
+      text: 'Sunny saw a little ladybug that seemed like it needed help. What should he do?',
+      choices: [
+        {
+          label: 'Help the ladybug',
+          next: '04a'
+        },
+        {
+          label: 'Keep hurrying',
+          next: '04b'
+        }
+      ]
+    },
+
+    '04a': {
+      image: 'snail-04a.png',
+      painted: true,
+      text: 'Sunny helped the ladybug, even though he knew he might be late.',
+      next: '05'
+    },
+
+    '04b': {
+      image: 'snail-04b.png',
+      painted: true,
+      text: 'Sunny hurried along, hoping someone else would help the little ladybug.',
+      next: '05'
+    },
+
+    '05': {
+      image: 'snail-05.png',
+      painted: true,
+      paintedChoices: true,
+      text: 'A little stream blocked Sunny’s path. How would he get across?',
+      choices: [
+        {
+          label: 'Float on a big leaf',
+          next: '06a'
+        },
+        {
+          label: 'Ask Pip for help',
+          next: '06b'
+        }
+      ]
+    },
+
+    '06a': {
+      image: 'snail-06a.png',
+      painted: true,
+      text: 'Sunny climbed onto a big leaf and floated across the stream.',
+      next: '07'
+    },
+
+    '06b': {
+      image: 'snail-06b.png',
+      painted: true,
+      text: 'Sunny asked Pip for help. Together, they found a way across!',
+      next: '07'
+    },
+
+    '07': {
+      image: 'snail-07.png',
+      painted: true,
+      paintedChoices: true,
+      text: 'When Sunny finally arrived, his friends were packing up. What should he do?',
+      choices: [
+        {
+          label: 'Ask them to stay a little longer',
+          next: '08a'
+        },
+        {
+          label: 'Plan another picnic',
+          next: '08b'
+        },
+        {
+          label: 'Think about what matters most',
+          next: '08c'
+        }
+      ]
+    },
+
+    '08a': {
+      image: 'snail-08a.png',
+      painted: true,
+      text: 'Sunny’s friends stayed a little longer. They were happy he had made it!',
+      ending: 'The Friendship Ending'
+    },
+
+    '08b': {
+      image: 'snail-08b.png',
+      painted: true,
+      text: 'Sunny and his friends planned another special picnic for tomorrow.',
+      ending: 'The Tomorrow Ending'
+    },
+
+    '08c': {
+      image: 'snail-08c.png',
+      painted: true,
+      text: 'Sunny realized that being kind was more important than being first.',
+      ending: 'The Kindness Ending'
+    }
+
+  };
+
+  /* SWITCH BETWEEN OUR TWO BOOKS */
+
+  function selectBook(bookName) {
+
+    activeStory = bookName;
+
+    Object.keys(pages).forEach(key => {
+      delete pages[key];
+    });
+
+    Object.assign(
+      pages,
+      bookName === 'snail'
+        ? snailStory
+        : strawberryStory
+    );
+
+    startStory();
+
+  }
+
+  window.selectBook = selectBook;
+
+  /* BUILD OUR NEW LITTLE LIBRARY */
+
+  const libraryArtwork =
+    document.querySelector('#library .artwork');
+
+  libraryArtwork.innerHTML = `
+
+    <button
+      class="lc-library-back"
+      aria-label="Back to age selection"
+      onclick="showScreen('ages')">
+      ‹
+    </button>
+
+    <h1 class="lc-library-title">
+      Our Little Library
+    </h1>
+
+    <p class="lc-library-subtitle">
+      Ages 5–7 · Choose your adventure
+    </p>
+
+    <div class="lc-decoration">
+      ❦
+    </div>
+
+    <div class="lc-bookshelf">
+
+      <button class="lc-book"
+        onclick="selectBook('strawberry')">
+
+        <img
+          src="images/strawberry-cover.png"
+          alt="The Very Big Strawberry">
+
+        <span class="lc-book-name">
+          The Very Big Strawberry
+        </span>
+
+        <span class="lc-book-detail">
+          A little adventure in friendship
+        </span>
+
+      </button>
+
+      <button class="lc-book"
+        onclick="selectBook('snail')">
+
+        <img
+          src="images/snail-cover.png"
+          alt="The Snail Who Was Always Late">
+
+        <span class="lc-book-name">
+          The Snail Who Was Always Late
+        </span>
+
+        <span class="lc-book-detail">
+          A little adventure in kindness
+        </span>
+
+      </button>
+
+    </div>
+
+  `;
+
+  /* POSITION SUNNY'S PAINTED BUTTONS */
+
+  const originalFit = fitArtwork;
+
+  fitArtwork = function () {
+
+    originalFit();
+
+    if (activeStory !== 'snail') return;
+
+    if (!imageReady || !image.naturalWidth) return;
+
+    const data = pages[current];
+
+    if (!data.paintedChoices) return;
+
+    const width = parseFloat(image.style.width);
+    const height = parseFloat(image.style.height);
+
+    const left = parseFloat(image.style.left);
+    const top = parseFloat(image.style.top);
+
+    const buttons =
+      overlay.querySelectorAll('.painted-choice');
+
+    const count = buttons.length;
+
+    buttons.forEach((button, index) => {
+
+      const margin = .025;
+      const gap = .018;
+
+      const buttonWidth =
+        (1 - margin * 2 - gap * (count - 1))
+        / count;
+
+      button.style.left =
+        left + width *
+        (margin + index * (buttonWidth + gap))
+        + 'px';
+
+      button.style.top =
+        top + height * .76 + 'px';
+
+      button.style.width =
+        width * buttonWidth + 'px';
+
+      button.style.height =
+        height * .23 + 'px';
+
+      button.style.zIndex = '15';
+
+    });
+
+  };
+
+  window.addEventListener('resize', fitArtwork);
+
+  /* KEEP SUNNY'S ENDINGS CLEAN */
+
+  const previousRender = renderPage;
+
+  renderPage = function (direction) {
+
+    previousRender(direction);
+
+    if (activeStory !== 'snail') return;
+
+    const data = pages[current];
+
+    if (data.ending) {
+
+      const endingTitle =
+        overlay.querySelector('.ending');
+
+      if (endingTitle) {
+        endingTitle.remove();
+      }
+
+      const endingButtons =
+        overlay.querySelector('.decisions');
+
+      if (endingButtons) {
+
+        endingButtons.style.bottom = '2%';
+        endingButtons.style.width = '75%';
+
+      }
+
+    }
+
+  };
+
+  /* PRELOAD SUNNY'S ILLUSTRATIONS */
+
+  const snailPreloaded = [];
+
+  Object.values(snailStory).forEach(page => {
+
+    const picture = new Image();
+
+    picture.src = 'images/' + page.image;
+
+    snailPreloaded.push(picture);
+
+  });
+
+})();
+
+</script>
+
 </body>
 </html>
