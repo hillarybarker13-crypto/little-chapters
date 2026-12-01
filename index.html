@@ -5,13 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fcf5e5">
-
 <title>Little Chapters</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Lora:wght@400;600&display=swap" rel="stylesheet">
 
 <style>
-
 :root {
   --ink: #69492f;
   --cream: #fff8e8;
@@ -135,10 +133,33 @@ button:focus-visible {
 
 /* AGE SELECTION */
 
-.age1 { left: 6%; top: 16%; width: 87%; height: 18%; }
-.age2 { left: 6%; top: 35%; width: 87%; height: 17%; }
-.age3 { left: 6%; top: 53%; width: 87%; height: 17%; }
-.age4 { left: 6%; top: 71%; width: 87%; height: 18%; }
+.age1 {
+  left: 6%;
+  top: 16%;
+  width: 87%;
+  height: 18%;
+}
+
+.age2 {
+  left: 6%;
+  top: 35%;
+  width: 87%;
+  height: 17%;
+}
+
+.age3 {
+  left: 6%;
+  top: 53%;
+  width: 87%;
+  height: 17%;
+}
+
+.age4 {
+  left: 6%;
+  top: 71%;
+  width: 87%;
+  height: 18%;
+}
 
 .back-hotspot {
   left: 1%;
@@ -198,8 +219,6 @@ button:focus-visible {
   height: 24%;
 }
 
-/* Cover Sunny's old Coming Soon ribbon */
-
 .snail-available {
   position: absolute;
   left: 58.5%;
@@ -225,7 +244,7 @@ button:focus-visible {
   z-index: 4;
 }
 
-/* READING EXPERIENCE */
+/* STORY READER */
 
 #reader {
   touch-action: none;
@@ -272,7 +291,7 @@ button:focus-visible {
   position: absolute;
   text-align: center;
   font-family: 'Lora', Georgia, serif;
-  font-size: clamp(16px, 2.6vmin, 29px);
+  font-size: clamp(14px, 2.6vmin, 29px);
   line-height: 1.5;
   padding: 12px 20px;
   border-radius: 20px;
@@ -321,7 +340,7 @@ button:focus-visible {
   transform: scale(.97);
 }
 
-/* HIDDEN READING CONTROLS */
+/* READING MENU */
 
 .reader-menu {
   position: absolute;
@@ -334,6 +353,10 @@ button:focus-visible {
   opacity: 0;
   pointer-events: none;
   transition: opacity .25s;
+}
+
+.reader-menu:not(.visible) button {
+  visibility: hidden;
 }
 
 .reader-menu.visible {
@@ -351,7 +374,7 @@ button:focus-visible {
   font-size: 22px;
 }
 
-/* PAGE TURN */
+/* PAPER PAGE TURNING */
 
 .turning-sheet {
   position: absolute;
@@ -362,6 +385,12 @@ button:focus-visible {
   transform-style: preserve-3d;
   pointer-events: none;
   overflow: hidden;
+}
+
+.turning-sheet img {
+  position: absolute;
+  object-fit: contain;
+  pointer-events: none;
 }
 
 .turning-sheet::after {
@@ -417,7 +446,7 @@ button:focus-visible {
   border-color: #a3b28b;
 }
 
-/* SETTINGS AND MESSAGES */
+/* SETTINGS */
 
 .panel {
   width: min(88%, 420px);
@@ -498,7 +527,8 @@ button:focus-visible {
 
   <div class="artwork">
 
-    <img src="images/home.png" alt="Little Chapters woodland">
+    <img src="images/home.png"
+         alt="Little Chapters woodland">
 
     <div class="home-title">
       Little Chapters
@@ -509,7 +539,7 @@ button:focus-visible {
     </div>
 
     <button class="start-button"
-      onclick="showScreen('ages')">
+            onclick="showScreen('ages')">
       Let's Begin
     </button>
 
@@ -523,75 +553,90 @@ button:focus-visible {
 
   <div class="artwork">
 
-    <img src="images/reading.png" alt="Choose your reading age">
+    <img src="images/reading.png"
+         alt="Choose your reading age">
 
     <button class="hotspot back-hotspot"
-      aria-label="Home"
-      onclick="showScreen('home')"></button>
+            aria-label="Home"
+            onclick="showScreen('home')">
+    </button>
 
     <button class="hotspot settings-hotspot"
-      aria-label="Settings"
-      onclick="showScreen('settings')"></button>
+            aria-label="Settings"
+            onclick="showScreen('settings')">
+    </button>
 
     <button class="hotspot age1"
-      aria-label="Ages 2 to 4"
-      onclick="chooseAge('2–4')"></button>
+            aria-label="Ages 2 to 4"
+            onclick="chooseAge('2–4')">
+    </button>
 
     <button class="hotspot age2"
-      aria-label="Ages 5 to 7"
-      onclick="chooseAge('5–7')"></button>
+            aria-label="Ages 5 to 7"
+            onclick="chooseAge('5–7')">
+    </button>
 
     <button class="hotspot age3"
-      aria-label="Ages 8 to 12"
-      onclick="chooseAge('8–12')"></button>
+            aria-label="Ages 8 to 12"
+            onclick="chooseAge('8–12')">
+    </button>
 
     <button class="hotspot age4"
-      aria-label="Grown-ups"
-      onclick="chooseAge('Grown-ups')"></button>
+            aria-label="Grown-ups"
+            onclick="chooseAge('Grown-ups')">
+    </button>
 
   </div>
 
 </section>
 
-<!-- OUR ORIGINAL LIBRARY -->
+<!-- ORIGINAL LIBRARY -->
 
 <section id="library" class="screen">
 
   <div class="artwork">
 
-    <img src="images/library.png" alt="Our Little Library">
+    <img src="images/library.png"
+         alt="Our Little Library">
 
     <div class="snail-available">
       Read Now
     </div>
 
     <button class="hotspot back-hotspot"
-      aria-label="Back"
-      onclick="showScreen('ages')"></button>
+            aria-label="Back"
+            onclick="showScreen('ages')">
+    </button>
 
     <button class="hotspot book-strawberry"
-      aria-label="The Very Big Strawberry"
-      onclick="startStory('strawberry')"></button>
+            aria-label="The Very Big Strawberry"
+            onclick="startStory('strawberry')">
+    </button>
 
     <button class="hotspot book-snail"
-      aria-label="The Snail Who Was Always Late"
-      onclick="startStory('snail')"></button>
+            aria-label="The Snail Who Was Always Late"
+            onclick="startStory('snail')">
+    </button>
 
     <button class="hotspot book-teddy"
-      aria-label="Maple's Missing Teddy"
-      onclick="comingSoon()"></button>
+            aria-label="Maple's Missing Teddy"
+            onclick="comingSoon()">
+    </button>
 
     <button class="hotspot book-teacup"
-      aria-label="A Teacup for Two"
-      onclick="comingSoon()"></button>
+            aria-label="A Teacup for Two"
+            onclick="comingSoon()">
+    </button>
 
     <button class="hotspot book-flower"
-      aria-label="The Flower Nobody Picked"
-      onclick="comingSoon()"></button>
+            aria-label="The Flower Nobody Picked"
+            onclick="comingSoon()">
+    </button>
 
     <button class="hotspot book-fox"
-      aria-label="A Letter for Little Fox"
-      onclick="comingSoon()"></button>
+            aria-label="A Letter for Little Fox"
+            onclick="comingSoon()">
+    </button>
 
   </div>
 
@@ -630,14 +675,14 @@ button:focus-visible {
     <p>Read-aloud narration</p>
 
     <button id="voice-setting"
-      onclick="toggleNarration()">
+            onclick="toggleNarration()">
       Narration: Off
     </button>
 
     <p>Gentle page-turn animations</p>
 
     <button id="animation-setting"
-      onclick="toggleAnimation()">
+            onclick="toggleAnimation()">
       Animations: On
     </button>
 
@@ -649,7 +694,7 @@ button:focus-visible {
 
 </section>
 
-<!-- STORY READER -->
+<!-- READER -->
 
 <section id="reader" class="screen">
 
@@ -662,11 +707,15 @@ button:focus-visible {
       <div id="overlay"></div>
 
       <div id="missing">
+
         <p>This illustration could not load.</p>
+
         <small id="missing-name"></small>
+
         <button onclick="showScreen('library')">
           Return to library
         </button>
+
       </div>
 
     </div>
@@ -676,20 +725,28 @@ button:focus-visible {
     <div id="reader-menu" class="reader-menu">
 
       <button class="menu-button"
-        aria-label="Library"
-        onclick="showScreen('library')">⌂</button>
+              aria-label="Library"
+              onclick="showScreen('library')">
+        ⌂
+      </button>
 
       <button class="menu-button"
-        aria-label="Previous page"
-        onclick="turnBackward()">‹</button>
+              aria-label="Previous page"
+              onclick="turnBackward()">
+        ‹
+      </button>
 
       <button class="menu-button"
-        aria-label="Read aloud"
-        onclick="readAloud()">♫</button>
+              aria-label="Read aloud"
+              onclick="readAloud()">
+        ♫
+      </button>
 
       <button class="menu-button"
-        aria-label="Restart story"
-        onclick="restartStory()">↻</button>
+              aria-label="Restart story"
+              onclick="restartStory()">
+        ↻
+      </button>
 
     </div>
 
@@ -701,9 +758,9 @@ button:focus-visible {
 
 <script>
 
-/* =====================================
-   THE LITTLE CHAPTERS STORY COLLECTION
-   ===================================== */
+/* =========================================
+   LITTLE CHAPTERS STORY COLLECTION
+   ========================================= */
 
 const stories = {
 
@@ -716,6 +773,12 @@ const stories = {
       cover: {
         image: "strawberry-cover.png",
         text: "The Very Big Strawberry.",
+        next: "01"
+      },
+
+      "01": {
+        image: "strawberry-01.png",
+        text: "Pip the bunny loved his little garden. One sunny morning, he saw something amazing!",
         next: "02"
       },
 
@@ -774,10 +837,21 @@ const stories = {
         next: "09"
       },
 
+      "08a": {
+        image: "strawberry-08a.png",
+        text: "Pip and his friends enjoyed their adventure.",
+        next: "09"
+      },
+
+      "08b": {
+        image: "strawberry-08b.png",
+        text: "Pip learned something special about sharing.",
+        ending: true
+      },
+
       "09": {
         image: "strawberry-09.png",
         text: "At last, they reached Pip's cottage. The strawberry smelled delicious!",
-        showText: true,
         choices: [
           ["Share with friends", "10a"],
           ["Keep it for himself", "10b"]
@@ -797,18 +871,6 @@ const stories = {
           ["Invite his friends", "11"],
           ["Enjoy his strawberry", "08b"]
         ]
-      },
-
-      "08b": {
-        image: "strawberry-08b.png",
-        text: "Pip learned something special about sharing.",
-        ending: true
-      },
-
-      "08a": {
-        image: "strawberry-08a.png",
-        text: "Pip and his friends enjoyed their adventure.",
-        next: "09"
       },
 
       "11": {
@@ -943,13 +1005,13 @@ const stories = {
 };
 
 
-/* =====================================
+/* =========================================
    APP STATE
-   ===================================== */
+   ========================================= */
 
 let activeStory = "strawberry";
 let current = "cover";
-let history = [];
+let pageHistory = [];
 let turning = false;
 let gesture = null;
 let narration = false;
@@ -957,6 +1019,7 @@ let animations = true;
 let menuTimer;
 let toastTimer;
 let renderVersion = 0;
+let sessionVersion = 0;
 
 const book = document.getElementById("book");
 const paper = document.getElementById("paper");
@@ -974,9 +1037,9 @@ function pageData() {
 }
 
 
-/* =====================================
+/* =========================================
    SCREEN NAVIGATION
-   ===================================== */
+   ========================================= */
 
 function showScreen(name) {
 
@@ -991,9 +1054,20 @@ function showScreen(name) {
     .classList.add("active");
 
   if (name !== "reader") {
+
+    sessionVersion++;
+    renderVersion++;
+
     menu.classList.remove("visible");
+
     gesture = null;
+    turning = false;
+
     paper.style.transform = "";
+
+    book.querySelectorAll(".turning-sheet")
+      .forEach(sheet => sheet.remove());
+
   }
 
 }
@@ -1017,7 +1091,9 @@ function chooseAge(age) {
 
 function comingSoon() {
 
-  showToast("This little adventure is coming soon!");
+  showToast(
+    "This little adventure is coming soon!"
+  );
 
 }
 
@@ -1026,6 +1102,7 @@ function showToast(message) {
   const toast = document.getElementById("toast");
 
   toast.textContent = message;
+
   toast.classList.add("visible");
 
   clearTimeout(toastTimer);
@@ -1039,24 +1116,53 @@ function showToast(message) {
 }
 
 
-/* =====================================
+/* =========================================
    IMAGE LOADING
-   ===================================== */
+   ========================================= */
 
 function loadImage(filename) {
 
   if (imageCache.has(filename)) {
+
     return imageCache.get(filename);
+
   }
 
   const promise = new Promise((resolve, reject) => {
 
     const picture = new Image();
 
-    picture.onload = () => resolve(picture);
-    picture.onerror = () => reject(filename);
+    const candidates = filename.startsWith("snail-")
+      ? [
+          "images/snail-pages/" + filename,
+          "snail-pages/" + filename,
+          "images/" + filename
+        ]
+      : [
+          "images/" + filename
+        ];
 
-    picture.src = "images/" + filename;
+    let attempt = 0;
+
+    picture.onload = () => resolve(picture);
+
+    picture.onerror = () => {
+
+      attempt++;
+
+      if (attempt < candidates.length) {
+
+        picture.src = candidates[attempt];
+
+      } else {
+
+        reject(candidates.join(" or "));
+
+      }
+
+    };
+
+    picture.src = candidates[0];
 
   });
 
@@ -1084,23 +1190,29 @@ function preloadStory(storyName) {
 }
 
 
-/* =====================================
+/* =========================================
    OPEN A STORY
-   ===================================== */
+   ========================================= */
 
 function startStory(storyName) {
 
   if (!stories[storyName]) return;
 
+  sessionVersion++;
+
   activeStory = storyName;
   current = "cover";
-  history = [];
+  pageHistory = [];
   turning = false;
+  gesture = null;
+
+  paper.style.transform = "";
 
   book.querySelectorAll(".turning-sheet")
     .forEach(sheet => sheet.remove());
 
   showScreen("reader");
+
   renderPage();
 
   preloadStory(storyName);
@@ -1114,9 +1226,9 @@ function restartStory() {
 }
 
 
-/* =====================================
-   FIT THE ORIGINAL ARTWORK
-   ===================================== */
+/* =========================================
+   FIT ARTWORK TO THE SCREEN
+   ========================================= */
 
 function fitArtwork() {
 
@@ -1130,7 +1242,10 @@ function fitArtwork() {
   const iw = illustration.naturalWidth;
   const ih = illustration.naturalHeight;
 
-  const scale = Math.min(width / iw, height / ih);
+  const scale = Math.min(
+    width / iw,
+    height / ih
+  );
 
   const dw = iw * scale;
   const dh = ih * scale;
@@ -1147,6 +1262,11 @@ function fitArtwork() {
 
 }
 
+
+/* =========================================
+   POSITION TEXT AND CHOICES
+   ========================================= */
+
 function positionControls(left, top, width, height) {
 
   const data = pageData();
@@ -1156,7 +1276,9 @@ function positionControls(left, top, width, height) {
   if (text) {
 
     text.style.left = left + width * .07 + "px";
+
     text.style.top = top + height * .03 + "px";
+
     text.style.width = width * .86 + "px";
 
   }
@@ -1166,61 +1288,100 @@ function positionControls(left, top, width, height) {
 
   paintedButtons.forEach((button, index) => {
 
-    button.style.left =
-      left + width * (index === 0 ? .035 : .51) + "px";
+    if (activeStory === "snail") {
 
-    button.style.top =
-      top + height * .74 + "px";
+      button.style.left =
+        left + width * (
+          .035 + index * .93 / paintedButtons.length
+        ) + "px";
 
-    button.style.width =
-      width * .455 + "px";
+      button.style.top =
+        top + height * .80 + "px";
 
-    button.style.height =
-      height * .21 + "px";
+      button.style.width =
+        width * .93 / paintedButtons.length + "px";
+
+      button.style.height =
+        height * .19 + "px";
+
+    } else {
+
+      button.style.left =
+        left + width * (
+          index === 0 ? .035 : .51
+        ) + "px";
+
+      button.style.top =
+        top + height * .74 + "px";
+
+      button.style.width =
+        width * .455 + "px";
+
+      button.style.height =
+        height * .21 + "px";
+
+    }
 
   });
 
-  const choices = overlay.querySelector(".choice-group");
+  const choices =
+    overlay.querySelector(".choice-group");
 
   if (choices) {
 
-    choices.style.left = left + width * .045 + "px";
-    choices.style.width = width * .91 + "px";
+    choices.style.left =
+      left + width * .045 + "px";
+
+    choices.style.width =
+      width * .91 + "px";
+
     choices.style.bottom =
-      book.clientHeight - top - height + height * .035 + "px";
+      book.clientHeight - top - height
+      + height * .035 + "px";
 
   }
 
-  const ending = overlay.querySelector(".ending-actions");
+  const ending =
+    overlay.querySelector(".ending-actions");
 
   if (ending) {
 
-    ending.style.left = left + width * .07 + "px";
-    ending.style.width = width * .86 + "px";
+    ending.style.left =
+      left + width * .07 + "px";
+
+    ending.style.width =
+      width * .86 + "px";
+
     ending.style.bottom =
-      book.clientHeight - top - height + height * .025 + "px";
+      book.clientHeight - top - height
+      + height * .025 + "px";
 
   }
 
   corner.style.display =
-    data.next && !data.choices ? "block" : "none";
+    data.next && !data.choices
+      ? "block"
+      : "none";
 
 }
 
 
-/* =====================================
-   DRAW EACH STORY PAGE
-   ===================================== */
+/* =========================================
+   DRAW THE CURRENT STORY PAGE
+   ========================================= */
 
 async function renderPage() {
 
   const version = ++renderVersion;
+
   const data = pageData();
 
   stopNarration();
 
   overlay.innerHTML = "";
+
   missing.style.display = "none";
+
   corner.style.display = "none";
 
   try {
@@ -1230,11 +1391,15 @@ async function renderPage() {
     if (version !== renderVersion) return false;
 
     illustration.src = picture.src;
+
     illustration.alt = data.text;
+
     illustration.style.visibility = "visible";
 
     if (illustration.decode) {
+
       await illustration.decode().catch(() => {});
+
     }
 
     if (version !== renderVersion) return false;
@@ -1246,7 +1411,7 @@ async function renderPage() {
     illustration.style.visibility = "hidden";
 
     document.getElementById("missing-name")
-      .textContent = "images/" + data.image;
+      .textContent = String(filename);
 
     missing.style.display = "flex";
 
@@ -1254,33 +1419,69 @@ async function renderPage() {
 
   }
 
-  /* Only add text to pages without printed words */
 
-  if (data.showText) {
+  /* =====================================
+     RESTORE MISSING STRAWBERRY TEXT
+
+     The cover and pages 01, 02 and 03
+     already contain illustrated text.
+
+     All other strawberry pages receive
+     their story text directly over the art.
+
+     Sunny's pages already contain text.
+     ===================================== */
+
+  const printedStrawberryPages = [
+    "cover",
+    "01",
+    "02",
+    "03"
+  ];
+
+  const needsText =
+    activeStory === "strawberry" &&
+    !printedStrawberryPages.includes(current);
+
+  if (needsText) {
 
     const text = document.createElement("div");
 
     text.className = "story-text";
+
     text.textContent = data.text;
 
     overlay.appendChild(text);
 
   }
 
-  /* Interactive story choices */
+
+  /* INTERACTIVE DECISIONS */
 
   if (data.choices) {
 
-    if (data.paintedChoices) {
+    if (
+      data.paintedChoices ||
+      activeStory === "snail"
+    ) {
 
       data.choices.forEach(choice => {
 
-        const button = document.createElement("button");
+        const button =
+          document.createElement("button");
 
         button.className = "painted-choice";
-        button.setAttribute("aria-label", choice[0]);
 
-        button.onclick = () => choosePath(choice[1]);
+        button.setAttribute(
+          "aria-label",
+          choice[0]
+        );
+
+        button.onclick = () => {
+
+          choosePath(choice[1]);
+
+        };
 
         overlay.appendChild(button);
 
@@ -1288,18 +1489,25 @@ async function renderPage() {
 
     } else {
 
-      const group = document.createElement("div");
+      const group =
+        document.createElement("div");
 
       group.className = "choice-group";
 
       data.choices.forEach(choice => {
 
-        const button = document.createElement("button");
+        const button =
+          document.createElement("button");
 
         button.className = "choice";
+
         button.textContent = choice[0];
 
-        button.onclick = () => choosePath(choice[1]);
+        button.onclick = () => {
+
+          choosePath(choice[1]);
+
+        };
 
         group.appendChild(button);
 
@@ -1311,23 +1519,33 @@ async function renderPage() {
 
   }
 
-  /* Story endings */
+
+  /* STORY ENDINGS */
 
   if (data.ending) {
 
-    const actions = document.createElement("div");
+    const actions =
+      document.createElement("div");
 
     actions.className = "ending-actions";
 
-    const again = document.createElement("button");
+    const again =
+      document.createElement("button");
 
     again.textContent = "Another adventure";
+
     again.onclick = restartStory;
 
-    const library = document.createElement("button");
+    const library =
+      document.createElement("button");
 
     library.textContent = "Our little library";
-    library.onclick = () => showScreen("library");
+
+    library.onclick = () => {
+
+      showScreen("library");
+
+    };
 
     actions.append(again, library);
 
@@ -1337,47 +1555,56 @@ async function renderPage() {
 
   fitArtwork();
 
-  if (narration) readAloud();
+  if (narration) {
+
+    readAloud();
+
+  }
 
   return true;
 
 }
 
 
-/* =====================================
-   ANIMATED PAPER PAGE TURNS
-   ===================================== */
+/* =========================================
+   CREATE A TURNING PAPER SHEET
+   ========================================= */
 
 function createTurningSheet() {
 
   const sheet = paper.cloneNode(true);
 
   sheet.removeAttribute("id");
+
   sheet.className = "turning-sheet";
 
   sheet.style.transform = "";
+
   sheet.style.transformOrigin = "";
 
-  sheet.querySelectorAll("[id]").forEach(element => {
+  sheet.querySelectorAll("[id]")
+    .forEach(element => {
 
-    if (element.id === "overlay") {
+      if (element.id === "overlay") {
 
-      element.style.position = "absolute";
-      element.style.inset = "0";
+        element.style.position = "absolute";
 
-    }
+        element.style.inset = "0";
 
-    if (element.id === "missing") {
+      }
 
-      element.style.display = "none";
+      if (element.id === "missing") {
 
-    }
+        element.style.display = "none";
 
-    element.removeAttribute("id");
+      }
 
-  });
+      element.removeAttribute("id");
+
+    });
 
   sheet.inert = true;
+
   sheet.setAttribute("aria-hidden", "true");
 
   book.appendChild(sheet);
@@ -1386,18 +1613,29 @@ function createTurningSheet() {
 
 }
 
+
+/* =========================================
+   ANIMATED PAGE TURNING
+   ========================================= */
+
 async function turnTo(destination, direction) {
 
   if (turning) return false;
 
   if (!stories[activeStory].pages[destination]) {
+
     return false;
+
   }
 
   turning = true;
 
+  const session = sessionVersion;
+
   const previous = current;
-  const nextData = stories[activeStory].pages[destination];
+
+  const nextData =
+    stories[activeStory].pages[destination];
 
   try {
 
@@ -1405,16 +1643,25 @@ async function turnTo(destination, direction) {
 
   } catch {
 
-    showToast("Missing illustration: " + nextData.image);
+    if (session === sessionVersion) {
 
-    turning = false;
+      showToast(
+        "Missing illustration: " + nextData.image
+      );
+
+      turning = false;
+
+    }
+
     return false;
 
   }
 
-  if (!reader.classList.contains("active")) {
+  if (
+    session !== sessionVersion ||
+    !reader.classList.contains("active")
+  ) {
 
-    turning = false;
     return false;
 
   }
@@ -1425,20 +1672,32 @@ async function turnTo(destination, direction) {
 
   const animate = animations && !reduced;
 
-  const sheet = animate ? createTurningSheet() : null;
+  const sheet = animate
+    ? createTurningSheet()
+    : null;
 
   current = destination;
 
   const success = await renderPage();
 
+  if (session !== sessionVersion) {
+
+    if (sheet) sheet.remove();
+
+    return false;
+
+  }
+
   if (!success) {
 
     current = previous;
+
     await renderPage();
 
     if (sheet) sheet.remove();
 
     turning = false;
+
     return false;
 
   }
@@ -1448,7 +1707,9 @@ async function turnTo(destination, direction) {
     const forward = direction === "forward";
 
     sheet.style.transformOrigin =
-      forward ? "left center" : "right center";
+      forward
+        ? "left center"
+        : "right center";
 
     const animation = sheet.animate([
 
@@ -1483,7 +1744,9 @@ async function turnTo(destination, direction) {
     ], {
 
       duration: 750,
+
       easing: "cubic-bezier(.25,.6,.35,1)",
+
       fill: "forwards"
 
     });
@@ -1494,11 +1757,22 @@ async function turnTo(destination, direction) {
 
   }
 
+  if (session !== sessionVersion) {
+
+    return false;
+
+  }
+
   turning = false;
 
   return true;
 
 }
+
+
+/* =========================================
+   CHOOSE A STORY PATH
+   ========================================= */
 
 async function choosePath(destination) {
 
@@ -1506,9 +1780,19 @@ async function choosePath(destination) {
 
   const previous = current;
 
-  const success = await turnTo(destination, "forward");
+  const session = sessionVersion;
 
-  if (success) history.push(previous);
+  const success =
+    await turnTo(destination, "forward");
+
+  if (
+    success &&
+    session === sessionVersion
+  ) {
+
+    pageHistory.push(previous);
+
+  }
 
 }
 
@@ -1538,7 +1822,7 @@ async function turnBackward() {
 
   if (turning) return;
 
-  if (!history.length) {
+  if (!pageHistory.length) {
 
     showScreen("library");
 
@@ -1546,18 +1830,29 @@ async function turnBackward() {
 
   }
 
-  const destination = history[history.length - 1];
+  const destination =
+    pageHistory[pageHistory.length - 1];
 
-  const success = await turnTo(destination, "back");
+  const session = sessionVersion;
 
-  if (success) history.pop();
+  const success =
+    await turnTo(destination, "back");
+
+  if (
+    success &&
+    session === sessionVersion
+  ) {
+
+    pageHistory.pop();
+
+  }
 
 }
 
 
-/* =====================================
-   FINGER AND MOUSE PAGE TURNING
-   ===================================== */
+/* =========================================
+   FINGER AND MOUSE GESTURES
+   ========================================= */
 
 reader.addEventListener("pointerdown", event => {
 
@@ -1568,7 +1863,9 @@ reader.addEventListener("pointerdown", event => {
   gesture = {
 
     x: event.clientX,
+
     y: event.clientY,
+
     id: event.pointerId
 
   };
@@ -1577,11 +1874,15 @@ reader.addEventListener("pointerdown", event => {
 
 });
 
+
 reader.addEventListener("pointermove", event => {
 
-  if (!gesture || gesture.id !== event.pointerId) return;
+  if (!gesture) return;
+
+  if (gesture.id !== event.pointerId) return;
 
   const dx = event.clientX - gesture.x;
+
   const dy = event.clientY - gesture.y;
 
   if (Math.abs(dx) < 12) return;
@@ -1592,29 +1893,40 @@ reader.addEventListener("pointermove", event => {
 
   if (dx < 0 && pageData().choices) return;
 
-  const rotation = Math.max(-24, Math.min(24, dx / 12));
+  const rotation = Math.max(
+    -24,
+    Math.min(24, dx / 12)
+  );
 
   paper.style.transformOrigin =
-    dx < 0 ? "left center" : "right center";
+    dx < 0
+      ? "left center"
+      : "right center";
 
   paper.style.transform =
     "rotateY(" + rotation + "deg)";
 
 });
 
+
 reader.addEventListener("pointerup", event => {
 
-  if (!gesture || gesture.id !== event.pointerId) return;
+  if (!gesture) return;
+
+  if (gesture.id !== event.pointerId) return;
 
   const dx = event.clientX - gesture.x;
+
   const dy = event.clientY - gesture.y;
 
   gesture = null;
 
   paper.style.transform = "";
 
-  if (Math.abs(dx) > 45 &&
-      Math.abs(dx) > Math.abs(dy)) {
+  if (
+    Math.abs(dx) > 45 &&
+    Math.abs(dx) > Math.abs(dy)
+  ) {
 
     if (dx < 0) {
 
@@ -1627,9 +1939,13 @@ reader.addEventListener("pointerup", event => {
     }
 
   } else if (
+
     Math.abs(dx) < 12 &&
+
     Math.abs(dy) < 12 &&
+
     event.clientY < book.clientHeight * .18
+
   ) {
 
     toggleMenu();
@@ -1638,12 +1954,19 @@ reader.addEventListener("pointerup", event => {
 
 });
 
+
 reader.addEventListener("pointercancel", () => {
 
   gesture = null;
+
   paper.style.transform = "";
 
 });
+
+
+/* =========================================
+   COMPUTER KEYBOARD SUPPORT
+   ========================================= */
 
 document.addEventListener("keydown", event => {
 
@@ -1652,6 +1975,7 @@ document.addEventListener("keydown", event => {
   if (event.key === "ArrowRight") {
 
     event.preventDefault();
+
     turnForward();
 
   }
@@ -1659,6 +1983,7 @@ document.addEventListener("keydown", event => {
   if (event.key === "ArrowLeft") {
 
     event.preventDefault();
+
     turnBackward();
 
   }
@@ -1672,9 +1997,9 @@ document.addEventListener("keydown", event => {
 });
 
 
-/* =====================================
-   READING MENU
-   ===================================== */
+/* =========================================
+   HIDDEN READING MENU
+   ========================================= */
 
 function toggleMenu() {
 
@@ -1691,9 +2016,9 @@ function toggleMenu() {
 }
 
 
-/* =====================================
+/* =========================================
    READ-ALOUD NARRATION
-   ===================================== */
+   ========================================= */
 
 function stopNarration() {
 
@@ -1709,7 +2034,9 @@ function readAloud() {
 
   if (!("speechSynthesis" in window)) {
 
-    showToast("Read aloud is unavailable on this device.");
+    showToast(
+      "Read aloud is unavailable on this device."
+    );
 
     return;
 
@@ -1717,12 +2044,15 @@ function readAloud() {
 
   stopNarration();
 
-  const speech = new SpeechSynthesisUtterance(
-    pageData().text
-  );
+  const speech =
+    new SpeechSynthesisUtterance(
+      pageData().text
+    );
 
   speech.lang = "en-US";
+
   speech.rate = .85;
+
   speech.pitch = 1.1;
 
   window.speechSynthesis.speak(speech);
@@ -1734,9 +2064,15 @@ function toggleNarration() {
   narration = !narration;
 
   document.getElementById("voice-setting")
-    .textContent = "Narration: " + (narration ? "On" : "Off");
+    .textContent =
+      "Narration: " +
+      (narration ? "On" : "Off");
 
-  if (!narration) stopNarration();
+  if (!narration) {
+
+    stopNarration();
+
+  }
 
 }
 
@@ -1745,14 +2081,16 @@ function toggleAnimation() {
   animations = !animations;
 
   document.getElementById("animation-setting")
-    .textContent = "Animations: " + (animations ? "On" : "Off");
+    .textContent =
+      "Animations: " +
+      (animations ? "On" : "Off");
 
 }
 
 
-/* =====================================
+/* =========================================
    RESPONSIVE IPAD SUPPORT
-   ===================================== */
+   ========================================= */
 
 window.addEventListener("resize", fitArtwork);
 
