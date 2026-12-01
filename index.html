@@ -31,8 +31,8 @@ html, body {
   height: 100%;
   overflow: hidden;
   background: #fff8e7;
-  font-family: 'Lora', Georgia, serif;
   color: #634831;
+  font-family: 'Lora', Georgia, serif;
   overscroll-behavior: none;
 }
 
@@ -49,19 +49,19 @@ button:focus-visible {
 }
 
 .screen {
-  display: none;
   position: fixed;
   inset: 0;
-  overflow: hidden;
+  display: none;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
 }
 
 .screen.active {
   display: flex;
 }
 
-/* FULL SCREEN ARTWORK */
+/* HOME, AGES AND LIBRARY */
 
 .artwork {
   position: relative;
@@ -89,13 +89,13 @@ button:focus-visible {
   margin: 0;
   padding-top: 13%;
   font-family: 'Patrick Hand', cursive;
-  font-size: clamp(40px, 8vw, 85px);
+  font-size: clamp(38px, 7vmin, 80px);
   color: #715139;
 }
 
 .home-subtitle {
   font-family: 'Patrick Hand', cursive;
-  font-size: clamp(20px, 3vw, 30px);
+  font-size: clamp(18px, 3vmin, 28px);
   margin: 6px 0;
 }
 
@@ -104,12 +104,12 @@ button:focus-visible {
   bottom: 10%;
   left: 50%;
   transform: translateX(-50%);
-  padding: 15px 38px;
+  padding: 15px 36px;
   border-radius: 40px;
   background: #d78d79;
   color: #fffaf0;
   font-family: 'Patrick Hand', cursive;
-  font-size: clamp(24px, 4vw, 34px);
+  font-size: clamp(23px, 4vmin, 34px);
   white-space: nowrap;
   box-shadow: 0 4px 0 #b87664;
 }
@@ -150,7 +150,7 @@ button:focus-visible {
   height: 25%;
 }
 
-/* IMMERSIVE READER */
+/* LANDSCAPE STORYBOOK */
 
 #reader {
   background: #fff8e7;
@@ -161,27 +161,36 @@ button:focus-visible {
 
 #book {
   position: relative;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  perspective: 1600px;
+  width: min(100vw, 133.333dvh);
+  height: min(100dvh, 75vw);
+  overflow: hidden;
+  perspective: 1800px;
+  background: #fff8e7;
 }
 
 #paper {
-  position: relative;
-  flex: none;
+  position: absolute;
+  inset: 0;
   overflow: hidden;
   transform-origin: left center;
-  will-change: transform;
+  background: #fff8e7;
+}
+
+#sceneBackground {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+#sceneBackground.portrait {
+  opacity: .12;
 }
 
 #illustration {
+  position: absolute;
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: fill;
+  object-fit: contain;
   pointer-events: none;
   -webkit-user-drag: none;
 }
@@ -192,47 +201,52 @@ button:focus-visible {
   pointer-events: none;
 }
 
-/* Words on illustrations without painted text */
+/* STORY TEXT */
 
 .story-text {
   position: absolute;
   top: 3%;
-  left: 6%;
-  width: 88%;
-  padding: 16px 18px;
-  text-align: center;
-  font-family: 'Lora', Georgia, serif;
-  font-size: clamp(18px, 3vmin, 32px);
-  line-height: 1.4;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 88%;
+  padding: 12px 24px;
+  background: #fff9e9ed;
+  border-radius: 20px;
   color: #513721;
-  background: #fff8e9ed;
-  border-radius: 30px 22px 28px 20px;
+  font-family: 'Lora', Georgia, serif;
+  font-size: clamp(17px, 3vmin, 30px);
+  line-height: 1.4;
+  text-align: center;
 }
 
-/* Choices appear over the page */
+/* LITTLE DECISION BUTTONS */
 
 .decisions {
   position: absolute;
   bottom: 5%;
-  left: 5%;
-  width: 90%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 86%;
   display: flex;
-  gap: 12px;
-  pointer-events: auto;
+  justify-content: center;
+  gap: 16px;
+  pointer-events: none;
 }
 
 .choice {
-  flex: 1;
+  pointer-events: auto;
+  flex: 0 1 42%;
   min-width: 0;
-  min-height: 54px;
-  padding: 14px 10px;
-  font-family: 'Patrick Hand', cursive;
-  font-size: clamp(20px, 3.3vmin, 30px);
-  line-height: 1.15;
-  color: #654832;
+  min-height: 48px;
+  padding: 12px 18px;
   background: #fff2d9f5;
+  color: #654832;
   border: 2px solid #c8ad79;
-  border-radius: 22px 18px 25px 19px;
+  border-radius: 20px 17px 22px 18px;
+  font-family: 'Patrick Hand', cursive;
+  font-size: clamp(17px, 3vmin, 28px);
+  line-height: 1.2;
   box-shadow: 0 4px 0 #9b80584d;
   animation: bloom .45s ease both;
 }
@@ -250,7 +264,7 @@ button:focus-visible {
 @keyframes bloom {
   from {
     opacity: 0;
-    transform: translateY(15px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -258,62 +272,54 @@ button:focus-visible {
   }
 }
 
-/* Clickable painted choices */
+/* CLICKABLE PAINTED CHOICES */
 
 .painted-choice {
   position: absolute;
   background: transparent;
   pointer-events: auto;
-  border-radius: 20px;
+  border-radius: 18px;
 }
 
-.painted-left {
-  left: 3%;
-  top: 74%;
-  width: 46%;
-  height: 21%;
+.painted-choice:active {
+  background: #ffffff35;
 }
 
-.painted-right {
-  left: 51%;
-  top: 74%;
-  width: 46%;
-  height: 21%;
-}
-
-/* Page turning */
+/* PAGE TURN ANIMATIONS */
 
 .forward {
-  animation: turnForward .48s ease both;
+  animation: turnForward .5s ease both;
 }
 
 .backward {
-  animation: turnBackward .48s ease both;
+  animation: turnBackward .5s ease both;
 }
 
 @keyframes turnForward {
   from {
-    opacity: .3;
-    transform: rotateY(-24deg) translateX(35px);
+    opacity: .35;
+    transform: rotateY(-22deg)
+               translateX(35px);
   }
   to {
     opacity: 1;
-    transform: rotateY(0deg) translateX(0);
+    transform: none;
   }
 }
 
 @keyframes turnBackward {
   from {
-    opacity: .3;
-    transform: rotateY(24deg) translateX(-35px);
+    opacity: .35;
+    transform: rotateY(22deg)
+               translateX(-35px);
   }
   to {
     opacity: 1;
-    transform: rotateY(0deg) translateX(0);
+    transform: none;
   }
 }
 
-/* Hidden reading menu */
+/* HIDDEN READING MENU */
 
 #menu {
   position: absolute;
@@ -340,8 +346,10 @@ button:focus-visible {
   color: #586844;
   border-radius: 18px;
   font-family: 'Patrick Hand', cursive;
-  font-size: clamp(15px, 2.5vw, 22px);
+  font-size: clamp(15px, 2.5vmin, 22px);
 }
+
+/* TEMPORARY HINTS */
 
 #hint {
   position: absolute;
@@ -367,19 +375,25 @@ button:focus-visible {
   opacity: 1;
 }
 
+/* STORY ENDINGS */
+
 .ending {
   position: absolute;
-  bottom: 22%;
-  left: 10%;
-  width: 80%;
-  padding: 15px;
+  bottom: 17%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 85%;
+  padding: 12px 25px;
   text-align: center;
   background: #fff7e5ed;
   color: #976c4c;
   border-radius: 25px;
   font-family: 'Patrick Hand', cursive;
-  font-size: clamp(25px, 4vmin, 42px);
+  font-size: clamp(24px, 4vmin, 40px);
 }
+
+/* SETTINGS */
 
 .simple-screen {
   background:
@@ -404,29 +418,31 @@ button:focus-visible {
   color: #60754b;
 }
 
-/* iPad portrait and phone layouts */
+/* PORTRAIT FALLBACK */
 
 @media (orientation: portrait) {
-  .artwork {
-    width: min(100vw, 75dvh);
-    height: min(100dvh, 133.333vw);
-  }
-}
 
-@media (max-width: 500px) {
+  #book {
+    width: 100vw;
+    height: 100dvh;
+  }
+
   .story-text {
-    font-size: 17px;
-    padding: 10px 12px;
-  }
-
-  .choice {
-    font-size: 18px;
-    padding: 10px 8px;
+    font-size: clamp(17px, 3vw, 26px);
+    padding: 12px 15px;
   }
 
   .decisions {
-    gap: 8px;
+    width: 92%;
+    gap: 10px;
   }
+
+  .choice {
+    flex: 1;
+    font-size: clamp(17px, 3vw, 25px);
+    padding: 12px 8px;
+  }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -441,11 +457,15 @@ button:focus-visible {
 
 <body>
 
+<!-- HOME -->
+
 <section id="home" class="screen active">
 
   <div class="artwork home-art">
 
-    <h1 class="home-title">Little Chapters</h1>
+    <h1 class="home-title">
+      Little Chapters
+    </h1>
 
     <p class="home-subtitle">
       Little stories. Big adventures.
@@ -459,6 +479,8 @@ button:focus-visible {
   </div>
 
 </section>
+
+<!-- AGE SELECTION -->
 
 <section id="ages" class="screen">
 
@@ -498,6 +520,8 @@ button:focus-visible {
 
 </section>
 
+<!-- LIBRARY -->
+
 <section id="library" class="screen">
 
   <div class="artwork library-art">
@@ -516,11 +540,16 @@ button:focus-visible {
 
 </section>
 
-<section id="reader" class="screen">
+<!-- STORYBOOK -->
+
+<section id="reader" class="screen"
+  aria-label="Interactive storybook">
 
   <div id="book">
 
     <div id="paper">
+
+      <div id="sceneBackground"></div>
 
       <img id="illustration"
         draggable="false"
@@ -552,9 +581,11 @@ button:focus-visible {
 
   </div>
 
-  <div id="hint"></div>
+  <div id="hint" role="status"></div>
 
 </section>
+
+<!-- SETTINGS -->
 
 <section id="settingsScreen"
   class="screen simple-screen">
@@ -576,6 +607,8 @@ button:focus-visible {
 
 </section>
 
+<!-- FUTURE AGE GROUPS -->
+
 <section id="comingSoon"
   class="screen simple-screen">
 
@@ -583,7 +616,9 @@ button:focus-visible {
 
     <h1>Little stories are growing!</h1>
 
-    <p>More magical adventures are coming soon.</p>
+    <p>
+      More magical adventures are coming soon.
+    </p>
 
     <button onclick="showScreen('ages')">
       Go back
@@ -594,6 +629,8 @@ button:focus-visible {
 </section>
 
 <script>
+
+/* THE VERY BIG STRAWBERRY */
 
 const pages = {
 
@@ -756,22 +793,31 @@ const pages = {
 
 };
 
+/* STORY STATE */
+
 let current = 'cover';
-let history = [];
+let pageHistory = [];
 let daisyInvited = false;
 let automaticReading = false;
 let hintTimer;
 let renderVersion = 0;
+let imageReady = false;
 
 const reader = document.getElementById('reader');
+const book = document.getElementById('book');
 const paper = document.getElementById('paper');
 const image = document.getElementById('illustration');
 const overlay = document.getElementById('overlay');
+const background = document.getElementById('sceneBackground');
+
+/* NAVIGATION */
 
 function stopSpeech() {
+
   if ('speechSynthesis' in window) {
-    speechSynthesis.cancel();
+    window.speechSynthesis.cancel();
   }
+
 }
 
 function showScreen(id) {
@@ -793,7 +839,9 @@ function showScreen(id) {
 function chooseAge(age) {
 
   showScreen(
-    age === '5-7' ? 'library' : 'comingSoon'
+    age === '5-7'
+      ? 'library'
+      : 'comingSoon'
   );
 
 }
@@ -801,7 +849,7 @@ function chooseAge(age) {
 function startStory() {
 
   current = 'cover';
-  history = [];
+  pageHistory = [];
   daisyInvited = false;
 
   showScreen('reader');
@@ -812,13 +860,17 @@ function startStory() {
 }
 
 function hideMenu() {
+
   document.getElementById('menu')
     .classList.remove('visible');
+
 }
 
 function toggleMenu() {
+
   document.getElementById('menu')
     .classList.toggle('visible');
+
 }
 
 function showHint(message) {
@@ -845,63 +897,98 @@ function hideHint() {
 
 }
 
-/* Fit artwork to the actual iPad display */
+/* FIT ALL ARTWORK INSIDE THE SAME BOOK */
 
-function fitPaper() {
+function fitArtwork() {
 
-  if (!image.naturalWidth ||
-      !reader.classList.contains('active')) return;
+  if (!imageReady || !image.naturalWidth) {
+    return;
+  }
 
-  const screenWidth = reader.clientWidth;
-  const screenHeight = reader.clientHeight;
+  if (!reader.classList.contains('active')) {
+    return;
+  }
 
-  const imageWidth = image.naturalWidth;
-  const imageHeight = image.naturalHeight;
+  const data = pages[current];
 
-  const imageRatio = imageWidth / imageHeight;
-  const screenRatio = screenWidth / screenHeight;
+  const w = book.clientWidth;
+  const h = book.clientHeight;
 
-  const difference = Math.abs(
-    screenRatio / imageRatio - 1
-  );
+  const iw = image.naturalWidth;
+  const ih = image.naturalHeight;
 
-  // Fill the entire display when proportions
-  // are close enough to avoid obvious distortion.
+  const ratio = iw / ih;
 
-  if (difference <= .06) {
+  let scale;
 
-    paper.style.width = screenWidth + 'px';
-    paper.style.height = screenHeight + 'px';
+  // Preserve every word on illustrated text pages.
+  // Landscape artwork without painted text can fill
+  // the entire book.
+
+  if (!data.painted && ratio >= 1.2) {
+
+    scale = Math.max(w / iw, h / ih);
 
   } else {
 
-    // Preserve all lettering and illustrations
-    // when the picture has different proportions.
-
-    const scale = Math.min(
-      screenWidth / imageWidth,
-      screenHeight / imageHeight
-    );
-
-    paper.style.width =
-      imageWidth * scale + 'px';
-
-    paper.style.height =
-      imageHeight * scale + 'px';
+    scale = Math.min(w / iw, h / ih);
 
   }
 
+  const displayedWidth = iw * scale;
+  const displayedHeight = ih * scale;
+
+  const left = (w - displayedWidth) / 2;
+  const top = (h - displayedHeight) / 2;
+
+  image.style.width = displayedWidth + 'px';
+  image.style.height = displayedHeight + 'px';
+  image.style.left = left + 'px';
+  image.style.top = top + 'px';
+
+  background.classList.toggle(
+    'portrait',
+    ratio < 1.2
+  );
+
+  background.style.backgroundImage =
+    'url("images/' + data.image + '")';
+
+  // Position invisible choice buttons precisely
+  // over the original painted choices.
+
+  overlay.querySelectorAll('.painted-choice')
+    .forEach((button, index) => {
+
+      button.style.left =
+        left + displayedWidth *
+        (index === 0 ? .03 : .51) + 'px';
+
+      button.style.top =
+        top + displayedHeight * .74 + 'px';
+
+      button.style.width =
+        displayedWidth * .46 + 'px';
+
+      button.style.height =
+        displayedHeight * .21 + 'px';
+
+    });
+
 }
 
-window.addEventListener('resize', fitPaper);
+window.addEventListener('resize', fitArtwork);
 
 if (window.visualViewport) {
+
   window.visualViewport.addEventListener(
-    'resize', fitPaper
+    'resize',
+    fitArtwork
   );
+
 }
 
-/* Draw each story page */
+/* DISPLAY THE PAGE */
 
 function renderPage(direction = 'forward') {
 
@@ -912,63 +999,17 @@ function renderPage(direction = 'forward') {
   const data = pages[current];
   const version = ++renderVersion;
 
+  imageReady = false;
+
   overlay.replaceChildren();
+
+  background.style.backgroundImage = 'none';
 
   image.style.visibility = 'hidden';
   image.alt = data.text;
 
-  function loaded() {
-
-    if (version !== renderVersion) return;
-
-    fitPaper();
-    image.style.visibility = 'visible';
-
-  }
-
-  image.onload = loaded;
-
-  image.onerror = () => {
-
-    if (version !== renderVersion) return;
-
-    image.style.visibility = 'hidden';
-
-    paper.style.width =
-      Math.min(reader.clientWidth, 650) + 'px';
-
-    paper.style.height =
-      reader.clientHeight + 'px';
-
-    showHint('Illustration unavailable: ' + data.image);
-
-    if (data.painted) {
-
-      const fallback = document.createElement('div');
-
-      fallback.className = 'story-text';
-      fallback.textContent = data.text;
-
-      overlay.appendChild(fallback);
-
-    }
-
-    if (data.paintedChoices) {
-
-      overlay.querySelectorAll('.painted-choice')
-        .forEach(button => button.remove());
-
-      addChoices(data.choices);
-
-    }
-
-  };
-
-  image.src = 'images/' + data.image;
-
-  if (image.complete && image.naturalWidth) {
-    loaded();
-  }
+  // Add words only if they are not already
+  // included in the illustration.
 
   if (!data.painted) {
 
@@ -981,17 +1022,15 @@ function renderPage(direction = 'forward') {
 
   }
 
+  // Existing illustrated choices.
+
   if (data.paintedChoices) {
 
-    data.choices.forEach((choice, index) => {
+    data.choices.forEach(choice => {
 
       const button = document.createElement('button');
 
-      button.className =
-        'painted-choice ' +
-        (index === 0
-          ? 'painted-left'
-          : 'painted-right');
+      button.className = 'painted-choice';
 
       button.setAttribute(
         'aria-label',
@@ -1009,6 +1048,8 @@ function renderPage(direction = 'forward') {
     addChoices(data.choices);
 
   }
+
+  // Endings.
 
   if (data.ending) {
 
@@ -1038,21 +1079,79 @@ function renderPage(direction = 'forward') {
 
   }
 
-  paper.classList.remove('forward', 'backward');
+  function loaded() {
 
-  void paper.offsetWidth;
+    if (version !== renderVersion) return;
+    if (imageReady) return;
 
-  paper.classList.add(
-    direction === 'back'
-      ? 'backward'
-      : 'forward'
-  );
+    imageReady = true;
+
+    fitArtwork();
+
+    image.style.visibility = 'visible';
+
+    paper.classList.remove(
+      'forward',
+      'backward'
+    );
+
+    void paper.offsetWidth;
+
+    paper.classList.add(
+      direction === 'back'
+        ? 'backward'
+        : 'forward'
+    );
+
+  }
+
+  image.onload = loaded;
+
+  image.onerror = () => {
+
+    if (version !== renderVersion) return;
+
+    image.style.visibility = 'hidden';
+
+    showHint(
+      'Illustration unavailable: ' + data.image
+    );
+
+    if (data.painted) {
+
+      const words = document.createElement('div');
+
+      words.className = 'story-text';
+      words.textContent = data.text;
+
+      overlay.appendChild(words);
+
+    }
+
+    if (data.paintedChoices) {
+
+      overlay.querySelectorAll('.painted-choice')
+        .forEach(button => button.remove());
+
+      addChoices(data.choices);
+
+    }
+
+  };
+
+  image.src = 'images/' + data.image;
+
+  if (image.complete && image.naturalWidth) {
+    loaded();
+  }
 
   if (automaticReading) {
     readAloud();
   }
 
 }
+
+/* CREATE DECISION BUTTONS */
 
 function makeChoice(label, action) {
 
@@ -1087,11 +1186,11 @@ function addChoices(choices) {
 
 }
 
-/* Interactive story paths */
+/* BRANCHING STORY */
 
 function goTo(destination) {
 
-  history.push({
+  pageHistory.push({
     page: current,
     daisy: daisyInvited
   });
@@ -1135,21 +1234,23 @@ function nextPage() {
   }
 
   if (data.next) {
+
     goTo(data.next);
+
   }
 
 }
 
 function previousPage() {
 
-  if (!history.length) {
+  if (!pageHistory.length) {
 
     showScreen('library');
     return;
 
   }
 
-  const previous = history.pop();
+  const previous = pageHistory.pop();
 
   current = previous.page;
   daisyInvited = previous.daisy;
@@ -1158,7 +1259,7 @@ function previousPage() {
 
 }
 
-/* Natural swipe navigation */
+/* SWIPE TO TURN THE PAGE */
 
 let startX = 0;
 let startY = 0;
@@ -1191,8 +1292,14 @@ reader.addEventListener('pointermove', event => {
   if (Math.abs(dx) > 12 &&
       Math.abs(dx) > Math.abs(dy)) {
 
+    paper.classList.remove(
+      'forward',
+      'backward'
+    );
+
     const amount = Math.max(
-      -12, Math.min(12, dx / 30)
+      -12,
+      Math.min(12, dx / 30)
     );
 
     paper.style.transform =
@@ -1219,14 +1326,20 @@ reader.addEventListener('pointerup', event => {
       Math.abs(dx) > Math.abs(dy)) {
 
     if (dx < 0) {
+
       nextPage();
+
     } else {
+
       previousPage();
+
     }
 
     return;
 
   }
+
+  // Tap the top of the screen to show the menu.
 
   if (Math.abs(dx) < 12 &&
       Math.abs(dy) < 12 &&
@@ -1246,29 +1359,37 @@ reader.addEventListener('pointercancel', () => {
 
 });
 
-/* Desktop testing controls */
+/* COMPUTER KEYBOARD SUPPORT */
 
 document.addEventListener('keydown', event => {
 
-  if (!reader.classList.contains('active')) return;
+  if (!reader.classList.contains('active')) {
+    return;
+  }
 
   if (event.key === 'ArrowRight') {
+
     event.preventDefault();
     nextPage();
+
   }
 
   if (event.key === 'ArrowLeft') {
+
     event.preventDefault();
     previousPage();
+
   }
 
   if (event.key === 'Escape') {
+
     toggleMenu();
+
   }
 
 });
 
-/* Read aloud */
+/* READ ALOUD */
 
 function readAloud() {
 
@@ -1301,7 +1422,7 @@ function readAloud() {
   speech.rate = .85;
   speech.pitch = 1.05;
 
-  speechSynthesis.speak(speech);
+  window.speechSynthesis.speak(speech);
 
 }
 
@@ -1316,7 +1437,7 @@ function toggleVoice() {
 
 }
 
-/* Preload all existing artwork */
+/* PRELOAD STORY ARTWORK */
 
 const preparedImages = [];
 
