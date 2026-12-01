@@ -8,6 +8,8 @@
 
 <style>
 
+@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Nunito:wght@400;600;700&display=swap');
+
 * {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
@@ -15,9 +17,9 @@
 
 body {
   margin: 0;
-  background: #faf4e7;
-  color: #654832;
-  font-family: Georgia, serif;
+  background: #f8f3e5;
+  color: #634b36;
+  font-family: 'Patrick Hand', Georgia, serif;
 }
 
 button {
@@ -31,28 +33,34 @@ button {
   display: none;
   position: relative;
   margin: auto;
-  max-width: 600px;
-  min-height: 100dvh;
-  text-align: center;
 }
 
 .screen.active {
   display: block;
 }
 
+.art-screen {
+  width: min(100vw, 75dvh);
+  aspect-ratio: 3 / 4;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
 .home {
-  height: 100dvh;
-  background: url('images/home.png') center/cover;
+  background-image: url('images/home.png');
+  text-align: center;
 }
 
 .home h1 {
   margin: 0;
-  padding-top: 9vh;
-  font-size: 46px;
+  padding-top: 13%;
+  font-size: clamp(35px, 6vw, 56px);
+  color: #71523a;
 }
 
 .home p {
-  font-size: 18px;
+  margin-top: 5px;
+  font-size: 21px;
 }
 
 .start {
@@ -60,26 +68,37 @@ button {
   bottom: 10%;
   left: 50%;
   transform: translateX(-50%);
-  background: #d98978;
+  background: #d68c79;
   color: white;
-  border-radius: 30px;
-  padding: 17px 35px;
-  font-size: 20px;
+  border-radius: 35px;
+  padding: 14px 35px;
+  font-size: 24px;
   white-space: nowrap;
+  box-shadow: 0 4px 0 #b97765;
 }
 
 .reading {
-  min-height: 0;
-  aspect-ratio: 3/4;
-  width: min(100%, 75dvh);
-  background: url('images/reading.png') center/100% 100%;
+  background-image: url('images/reading.png');
+}
+
+.library {
+  background-image: url('images/library.png');
+}
+
+.hotspot {
+  position: absolute;
+  background: transparent;
+  padding: 0;
+}
+
+.hotspot:focus-visible {
+  outline: 3px dashed #8caa72;
+  border-radius: 15px;
 }
 
 .age {
-  position: absolute;
   left: 6%;
-  width: 87%;
-  background: transparent;
+  width: 88%;
 }
 
 .age1 { top: 16%; height: 18%; }
@@ -89,173 +108,239 @@ button {
 
 .back {
   position: absolute;
-  top: 12px;
-  left: 12px;
-  background: #fff8eb;
-  border-radius: 50%;
-  width: 42px;
-  height: 42px;
-  color: #654832;
-  font-size: 28px;
+  top: 2%;
+  left: 3%;
+  width: 12%;
+  height: 8%;
+  background: transparent;
   z-index: 10;
 }
 
-.settings {
-  left: auto;
-  right: 12px;
-  font-size: 20px;
-}
-
-.library {
-  padding: 65px 22px 30px;
-  background: #fff9ed;
-}
-
-.library h1 {
-  font-size: 34px;
-  font-weight: normal;
-}
-
-.books {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-  margin-top: 25px;
-}
-
-.book {
-  padding: 0;
+.settings-button {
+  position: absolute;
+  right: 3%;
+  top: 2%;
+  width: 12%;
+  height: 8%;
   background: transparent;
-  color: #654832;
-  font-size: 17px;
 }
 
-.book-art {
-  width: 100%;
-  border-radius: 5px 12px 12px 5px;
-  box-shadow: 3px 5px 12px #65483230;
-  margin-bottom: 10px;
+.book-one {
+  left: 7%;
+  top: 20%;
+  width: 43%;
+  height: 25%;
 }
-
-.locked {
-  min-height: 180px;
-  border: 1px solid #ddcfb3;
-  border-radius: 8px;
-  background: #eee6d5;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 12px;
-  opacity: .65;
-}
-
-.locked small {
-  margin-top: 12px;
-}
-
-/* FULL PAGE STORYBOOK */
 
 #story.active {
   display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  max-width: none;
-  height: 100dvh;
-  min-height: 0;
-  overflow: hidden;
-  background: #f5eddb;
+  padding: 16px;
+  background:
+    radial-gradient(ellipse at 15% 15%, #dce8cc, transparent 45%),
+    radial-gradient(ellipse at 90% 80%, #f2d9cd, transparent 40%),
+    radial-gradient(ellipse at 85% 10%, #f5e6b7, transparent 35%),
+    #f8f3e5;
 }
 
-#page {
+.reader-toolbar {
+  width: min(100%, 720px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.reader-toolbar button {
+  background: #fffaf0;
+  color: #765b40;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 22px;
+  box-shadow: 0 2px 6px #69503918;
+}
+
+.reader-title {
+  font-size: 17px;
+  color: #92785c;
+  letter-spacing: 1px;
+}
+
+.book-page {
   position: relative;
-  flex-shrink: 0;
-  background-repeat: no-repeat;
+  width: min(100%, 720px);
+  padding: 13px;
+  border-radius: 9px 20px 20px 9px;
+  background: #fffaf0;
+  border: 1px solid #dfd0b2;
+  box-shadow:
+    0 5px 0 #e6d9bc,
+    0 9px 0 #f0e6cf,
+    0 20px 40px #6c57352a;
   overflow: hidden;
-  box-shadow: 0 4px 25px #65483225;
 }
 
-#page.turning {
-  animation: pageTurn .35s ease;
+.book-page.turning {
+  animation: turnPage .4s ease;
 }
 
-@keyframes pageTurn {
+@keyframes turnPage {
   from {
-    opacity: .25;
-    transform: perspective(1000px) rotateY(-8deg);
+    opacity: .35;
+    transform: translateX(10px) rotateY(-5deg);
   }
   to {
     opacity: 1;
-    transform: perspective(1000px) rotateY(0);
+    transform: translateX(0) rotateY(0);
   }
 }
 
-.tap-zone {
-  position: absolute;
-  background: transparent;
-  border: none;
-  padding: 0;
+.illustration {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 57dvh;
+  object-fit: contain;
+  border-radius: 9px;
 }
 
-.tap-zone:focus-visible {
-  outline: 3px solid #b77e56;
+.story-words {
+  text-align: center;
+  font-size: clamp(20px, 3vw, 26px);
+  line-height: 1.35;
+  padding: 13px 15px 6px;
+  margin: 0;
 }
 
-.reader-controls {
-  position: fixed;
-  top: 10px;
-  left: 10px;
-  display: flex;
-  gap: 7px;
-  z-index: 30;
+.page-decoration {
+  text-align: center;
+  color: #a2ad83;
+  font-size: 20px;
 }
 
-.reader-control {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 8px 3px;
+}
+
+.choice {
+  background: #f5edda;
+  border: 1px solid #cfc09e;
+  border-radius: 15px;
+  overflow: hidden;
   color: #654832;
-  background: #fff8ebed;
-  box-shadow: 0 2px 6px #65483220;
-  font-size: 19px;
+  padding: 6px;
+  font-size: clamp(17px, 2.7vw, 21px);
+  transition: transform .2s;
 }
 
-.next-arrow {
-  position: absolute;
-  bottom: 12px;
-  right: 12px;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: #fff8e9e8;
-  color: #654832;
+.choice:hover {
+  transform: translateY(-3px);
+}
+
+.choice img {
+  display: block;
+  width: 100%;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.choice span {
+  display: block;
+  padding: 5px;
+}
+
+.choice:nth-child(2) {
+  background: #e6edd8;
+  border-color: #b9c7a4;
+}
+
+.next-page {
+  display: block;
+  margin: 10px auto 2px;
+  border-radius: 25px;
+  padding: 8px 28px;
+  background: #e5ecd7;
+  color: #62784e;
+  font-size: 21px;
+}
+
+.ending-title {
+  text-align: center;
+  color: #a87356;
   font-size: 28px;
-  pointer-events: none;
+  margin: 12px 0 0;
 }
 
-.extra-choices {
-  position: absolute;
-  bottom: 5%;
-  left: 5%;
-  width: 90%;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  z-index: 5;
+.page-number {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 15px;
+  color: #a28b70;
 }
 
-.extra-choice {
-  padding: 12px 10px;
-  border: 1px solid #c9a87b;
-  border-radius: 18px;
-  background: #fff4d9f5;
-  color: #654832;
-  font-size: clamp(15px, 3.5vw, 21px);
-  box-shadow: 0 3px 6px #65483220;
+.simple-screen {
+  max-width: 550px;
+  padding: 70px 25px;
+  text-align: center;
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse at top, #e0ebd1, transparent),
+    #fff8eb;
 }
 
-.extra-choice:nth-child(2) {
-  background: #e8edda;
+.simple-screen button {
+  background: #e3ebd5;
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-size: 20px;
+  color: #65784f;
+}
+
+@media (min-width: 800px) {
+  .book-page {
+    max-width: 620px;
+  }
+
+  .reader-toolbar {
+    max-width: 620px;
+  }
+}
+
+@media (max-width: 480px) {
+  #story.active {
+    padding: 10px;
+  }
+
+  .book-page {
+    padding: 9px;
+  }
+
+  .illustration {
+    max-height: 48dvh;
+  }
+
+  .story-words {
+    padding: 10px 5px;
+  }
+
+  .choice img {
+    height: 75px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 </style>
@@ -263,7 +348,8 @@ button {
 
 <body>
 
-<section id="home" class="screen home active">
+<section id="home" class="screen art-screen home active">
+
   <h1>Little Chapters</h1>
   <p>Little stories. Big adventures.</p>
 
@@ -271,113 +357,122 @@ button {
     onclick="showScreen('reading')">
     Begin Reading
   </button>
+
 </section>
 
-<section id="reading" class="screen reading">
+<section id="reading" class="screen art-screen reading">
 
   <button class="back"
-    aria-label="Home"
-    onclick="showScreen('home')">‹</button>
+    aria-label="Go home"
+    onclick="showScreen('home')"></button>
 
-  <button class="back settings"
+  <button class="settings-button"
     aria-label="Settings"
-    onclick="showScreen('settings')">⚙</button>
+    onclick="showScreen('settings')"></button>
 
-  <button class="age age1"
+  <button class="hotspot age age1"
     aria-label="Ages 2 to 4"
     onclick="chooseAge('2–4')"></button>
 
-  <button class="age age2"
+  <button class="hotspot age age2"
     aria-label="Ages 5 to 7"
     onclick="chooseAge('5–7')"></button>
 
-  <button class="age age3"
+  <button class="hotspot age age3"
     aria-label="Ages 8 to 12"
     onclick="chooseAge('8–12')"></button>
 
-  <button class="age age4"
+  <button class="hotspot age age4"
     aria-label="Grown-ups"
     onclick="chooseAge('Grown-ups')"></button>
 
 </section>
 
-<section id="library" class="screen library">
+<section id="library" class="screen art-screen library">
 
   <button class="back"
-    onclick="showScreen('reading')">‹</button>
+    aria-label="Back to age selection"
+    onclick="showScreen('reading')"></button>
 
-  <h1>Our Little Library</h1>
-  <p id="ageLabel"></p>
-  <div id="books" class="books"></div>
+  <button class="hotspot book-one"
+    aria-label="Read The Very Big Strawberry"
+    onclick="startStory()"></button>
+
+</section>
+
+<section id="coming-soon" class="screen simple-screen">
+
+  <h1>Little adventures are growing!</h1>
+  <p>New stories for this age group are coming soon.</p>
+
+  <button onclick="showScreen('reading')">
+    Go back
+  </button>
+
+</section>
+
+<section id="settings" class="screen simple-screen">
+
+  <h1>Our Little Settings</h1>
+  <p>Every little choice makes a new adventure.</p>
+
+  <p>Read aloud</p>
+
+  <button id="voiceToggle" onclick="toggleVoice()">
+    Automatic reading: Off
+  </button>
+
+  <br><br>
+
+  <button onclick="showScreen('reading')">
+    Go back
+  </button>
 
 </section>
 
 <section id="story" class="screen">
 
-  <div class="reader-controls">
+  <div class="reader-toolbar">
 
-    <button class="reader-control"
-      aria-label="Return to library"
+    <button aria-label="Return to library"
       onclick="showScreen('library')">⌂</button>
 
-    <button class="reader-control"
-      aria-label="Previous page"
+    <span class="reader-title">Little Chapters</span>
+
+    <button aria-label="Previous page"
       onclick="previousPage()">‹</button>
 
-    <button class="reader-control"
-      aria-label="Read aloud"
-      onclick="readAloud()">♫</button>
+    <button aria-label="Read aloud"
+      onclick="readAloud()">♪</button>
 
   </div>
 
-  <div id="page"></div>
+  <article id="bookPage" class="book-page">
 
-</section>
+    <img id="storyImage"
+      class="illustration"
+      alt="Storybook illustration">
 
-<section id="settings" class="screen library">
+    <h2 id="endingTitle" class="ending-title" hidden></h2>
 
-  <button class="back"
-    onclick="showScreen('reading')">‹</button>
+    <p id="storyWords" class="story-words"></p>
 
-  <h1>Settings</h1>
-  <p>Little Chapters</p>
-  <p>Every little choice makes a new adventure.</p>
+    <div id="decoration" class="page-decoration">❧</div>
+
+    <div id="storyActions"></div>
+
+  </article>
+
+  <div id="pageNumber" class="page-number"></div>
 
 </section>
 
 <script>
 
-const art = {
-  cover: [7,7,243,254],
-  garden: [258,7,213,254],
-  berry: [478,7,208,254],
-  heavy: [694,7,153,254],
-  decision1: [855,7,235,254],
-  fall: [1098,7,221,254],
-  puppy: [1327,7,203,254],
-  friends: [7,273,187,233],
-  push: [201,273,190,233],
-  puddle: [398,273,188,233],
-  decision2: [594,273,200,233],
-  bridge: [802,273,168,233],
-  cross: [978,273,184,233],
-  flowers: [1170,273,183,233],
-  walk: [1361,273,168,233],
-  cottage: [7,519,215,229],
-  decision3: [230,519,223,229],
-  picnic: [461,519,210,229],
-  happy: [679,519,201,229],
-  friendship: [889,519,245,229],
-  keep: [1142,519,191,229],
-  lonely: [1341,519,189,229],
-  sorry: [7,762,247,255],
-  forgive: [263,762,213,255],
-  second: [484,762,190,255],
-  noise: [682,762,186,255],
-  hedgehog: [876,762,192,255],
-  party: [1076,762,211,255],
-  adventure: [1295,762,235,255]
-};
+let currentPage = 'cover';
+let history = [];
+let daisyInvited = false;
+let automaticReading = false;
 
 function stopSpeech() {
   if ('speechSynthesis' in window) {
@@ -386,311 +481,242 @@ function stopSpeech() {
 }
 
 function showScreen(id) {
+
   stopSpeech();
 
   document.querySelectorAll('.screen')
-    .forEach(s => s.classList.remove('active'));
+    .forEach(screen => screen.classList.remove('active'));
 
-  document.getElementById(id)
-    .classList.add('active');
+  document.getElementById(id).classList.add('active');
 
   window.scrollTo(0, 0);
-}
-
-function setArt(element, name) {
-
-  const [x,y,w,h] = art[name];
-
-  element.style.aspectRatio = w + '/' + h;
-
-  element.style.backgroundImage =
-    "url('images/strawberry-story.png')";
-
-  element.style.backgroundRepeat = 'no-repeat';
-
-  element.style.backgroundSize =
-    (1536/w*100) + '% ' +
-    (1024/h*100) + '%';
-
-  element.style.backgroundPosition =
-    (x/(1536-w)*100) + '% ' +
-    (y/(1024-h)*100) + '%';
 
 }
 
 function chooseAge(age) {
 
-  document.getElementById('ageLabel').textContent =
-    age === 'Grown-ups' ? age : 'Ages ' + age;
-
-  const books = document.getElementById('books');
-  books.innerHTML = '';
-
   if (age === '5–7') {
-
-    const book = document.createElement('button');
-    book.className = 'book';
-
-    const cover = document.createElement('div');
-    cover.className = 'book-art';
-
-    setArt(cover, 'cover');
-
-    book.appendChild(cover);
-    book.append('The Very Big Strawberry');
-    book.onclick = startStory;
-
-    books.appendChild(book);
-
-    [
-      'The Snail Who Was Always Late',
-      'Maple’s Missing Teddy',
-      'A Teacup for Two',
-      'The Flower Nobody Picked',
-      'A Letter for Little Fox'
-    ].forEach(title => {
-
-      const item = document.createElement('div');
-      item.className = 'book locked';
-      item.textContent = title;
-
-      const label = document.createElement('small');
-      label.textContent = 'Coming soon';
-
-      item.appendChild(label);
-      books.appendChild(item);
-
-    });
-
+    showScreen('library');
   } else {
-
-    books.innerHTML =
-      '<p>New little adventures are growing. Coming soon!</p>';
-
+    showScreen('coming-soon');
   }
 
-  showScreen('library');
 }
 
 const pages = {
 
   cover: {
-    text: 'The Very Big Strawberry. A choose-your-own adventure story.',
-    next: 'garden'
+    image: 'strawberry-cover.png',
+    text: '',
+    next: '01',
+    button: 'Open our story'
   },
 
-  garden: {
-    text: 'Pip the bunny loved his little garden. One sunny morning, he saw something amazing.',
-    next: 'berry'
+  '01': {
+    image: 'strawberry-01.png',
+    text: 'One sunny morning, Pip hopped into his little garden. The birds were singing, and the flowers were dancing in the breeze.',
+    next: '02'
   },
 
-  berry: {
-    text: 'It was the biggest strawberry he had ever seen!',
-    next: 'heavy'
+  '02': {
+    image: 'strawberry-02.png',
+    text: 'Suddenly, Pip spotted something red beneath the leaves. It was the biggest strawberry he had ever seen!',
+    next: '03'
   },
 
-  heavy: {
-    text: 'Pip tried to pick it, but it was too heavy!',
-    next: 'decision1'
-  },
-
-  decision1: {
-    text: 'What should Pip do? Try again by himself, or ask a friend for help?',
-    illustrated: true,
-    zones: [[5,28,90,28],[5,58,90,29]],
+  '03': {
+    image: 'strawberry-03.png',
+    text: 'What should Pip do?',
     choices: [
-      ['Try again by himself','fall'],
-      ['Ask a friend for help','puppy']
+      {
+        label: 'Water the strawberry',
+        image: 'strawberry-04a.png',
+        next: '04a'
+      },
+      {
+        label: 'Ask a friend for help',
+        image: 'strawberry-04b.png',
+        next: '04b'
+      }
     ]
   },
 
-  fall: {
-    text: 'Pip took a deep breath and tried again. He pulled and pulled. But WHOOPS!',
-    next: 'puppy'
+  '04a': {
+    image: 'strawberry-04a.png',
+    text: 'Pip gave the strawberry a little drink. It grew even bigger! Oh, dear!',
+    next: '05a'
   },
 
-  puppy: {
-    text: 'Pip went to find his best friend, Poppy. Will you help me? he asked.',
-    next: 'friends'
+  '05a': {
+    image: 'strawberry-05a.png',
+    text: 'Pip pulled and pulled. But the strawberry would not move. Maybe a little help would make things easier.',
+    next: '04b'
   },
 
-  friends: {
-    text: 'Of course! said Poppy. Let’s try together!',
-    next: 'push'
+  '04b': {
+    image: 'strawberry-04b.png',
+    text: 'Pip hurried to visit his best friend, Poppy. “Will you help me?” he asked. “Of course!” said Poppy.',
+    next: '05b'
   },
 
-  push: {
-    text: 'Together, they pushed with all their might.',
-    next: 'puddle'
+  '05b': {
+    image: 'strawberry-05b.png',
+    text: 'Together, they carefully lifted the strawberry onto a wooden sled. Off they went!',
+    next: '06'
   },
 
-  puddle: {
-    text: 'The strawberry moved! But then they saw a big muddy puddle in their way!',
-    next: 'decision2'
-  },
-
-  decision2: {
-    text: 'How should they get across? Build a little bridge, or go around the long way?',
-    illustrated: true,
-    zones: [[4,29,92,29],[4,60,92,28]],
+  '06': {
+    image: 'strawberry-06.png',
+    text: 'Oh, no! A muddy puddle blocked their path. Which way should they go?',
     choices: [
-      ['Build a little bridge','bridge'],
-      ['Go around the long way','flowers']
+      {
+        label: 'Build a little bridge',
+        image: 'strawberry-07a.png',
+        next: '07a'
+      },
+      {
+        label: 'Explore the flower garden',
+        image: 'strawberry-07b.png',
+        next: '07b'
+      }
     ]
   },
 
-  bridge: {
-    text: 'They gathered sticks and built a sturdy little bridge.',
-    next: 'cross'
+  '07a': {
+    image: 'strawberry-07a.png',
+    text: 'Pip gathered little logs while Poppy put them in place. Soon, they had built a wonderful bridge!',
+    next: '08a'
   },
 
-  cross: {
-    text: 'They carefully rolled the strawberry across the bridge. It worked!',
-    next: 'noise'
+  '08a': {
+    image: 'strawberry-08a.png',
+    text: 'They pulled the sled across the bridge. “We did it!” cheered Pip. Working together made everything easier.',
+    next: '09'
   },
 
-  flowers: {
-    text: 'They took the long way around and discovered a beautiful flower garden!',
-    next: 'walk'
+  '07b': {
+    image: 'strawberry-07b.png',
+    text: 'The friends followed a secret garden path. Among the flowers, they met a little deer named Daisy.',
+    next: '08b'
   },
 
-  walk: {
-    text: 'The path took longer, but they enjoyed the pretty flowers and fresh air together.',
-    next: 'cottage'
-  },
-
-  noise: {
-    text: 'After the bridge, they heard a rustling in the bushes.',
+  '08b': {
+    image: 'strawberry-08b.png',
+    text: '“What a wonderful adventure!” said Daisy. “May I come along?”',
     choices: [
-      ['Look inside the bushes','hedgehog'],
-      ['Keep walking','cottage']
+      {
+        label: 'Invite Daisy along',
+        image: 'strawberry-11.png',
+        next: 'invite'
+      },
+      {
+        label: 'Wave goodbye kindly',
+        image: 'strawberry-09.png',
+        next: '09'
+      }
     ]
   },
 
-  hedgehog: {
-    text: 'A little hedgehog peeked out. Can I come too? I love strawberries!',
+  '09': {
+    image: 'strawberry-09.png',
+    text: 'At last, they reached Pip’s cottage. The strawberry smelled delicious! What should Pip do with it?',
     choices: [
-      ['Invite the hedgehog','invite'],
-      ['Say goodbye kindly','cottage']
+      {
+        label: 'Share with friends',
+        image: 'strawberry-10a.png',
+        next: 'share'
+      },
+      {
+        label: 'Keep it for himself',
+        image: 'strawberry-10b.png',
+        next: '10b'
+      }
     ]
   },
 
-  cottage: {
-    text: 'At last, they reached Pip’s cottage with the big strawberry!',
-    next: 'decision3'
+  '10a': {
+    image: 'strawberry-10a.png',
+    text: 'Pip and Poppy spread out a picnic blanket. They laughed, shared their strawberry, and had the sweetest afternoon together.',
+    ending: 'The Friendship Ending'
   },
 
-  decision3: {
-    text: 'What should Pip do with the strawberry? Share it with his friends, or keep it all for himself?',
-    illustrated: true,
-    zones: [[4,32,92,27],[4,61,92,27]],
+  '10b': {
+    image: 'strawberry-10b.png',
+    text: 'Pip took a big bite. It was delicious! But something was missing. He wished his friends were there.',
     choices: [
-      ['Share it with his friends','share'],
-      ['Keep it all for himself','keep']
+      {
+        label: 'Invite his friends back',
+        image: 'strawberry-10a.png',
+        next: 'forgive'
+      },
+      {
+        label: 'Save some for tomorrow',
+        image: 'strawberry-10b.png',
+        next: 'tomorrow'
+      }
     ]
   },
 
-  picnic: {
-    text: 'Pip invited his friends to a special strawberry picnic!',
-    next: 'happy'
-  },
-
-  happy: {
-    text: 'They laughed, told stories, and enjoyed the sweetest treat together.',
-    next: 'friendship'
-  },
-
-  keep: {
-    text: 'Pip decided to keep the strawberry for himself.',
-    next: 'lonely'
-  },
-
-  lonely: {
-    text: 'At first, he was happy. But soon, he felt sad and lonely without his friends.',
-    choices: [
-      ['Find his friends and apologize','sorry'],
-      ['Enjoy a quiet afternoon','quiet']
-    ]
-  },
-
-  sorry: {
-    text: 'Pip knew he made a mistake. He went to find his friends and said, I’m sorry. I should have shared.',
+  tomorrow: {
+    image: 'strawberry-10b.png',
+    text: 'Pip saved the rest of his strawberry. He decided to surprise his friends with a picnic the next morning.',
     next: 'forgive'
   },
 
   forgive: {
-    text: 'His friends forgave him, and they shared the strawberry together after all.',
-    next: 'second'
+    image: 'strawberry-10a.png',
+    text: 'Pip told Poppy he was sorry. Poppy smiled, and they shared the strawberry. It is never too late to make a kinder choice.',
+    ending: 'The Second Chance Ending'
   },
 
-  party: {
-    text: 'The more friends that joined, the more fun it became!',
-    next: 'adventure'
-  },
-
-  friendship: {
-    text: 'The Friendship Ending. Pip learned that sharing makes sweet things even better!',
-    ending: true
-  },
-
-  second: {
-    text: 'The Second Chance Ending. It’s always okay to make a mistake as long as you say sorry and make it right.',
-    ending: true
-  },
-
-  adventure: {
-    text: 'The Bigger Adventure Ending. Pip learned that adventures are always sweeter with new friends along the way!',
-    ending: true
-  },
-
-  quiet: {
-    art: 'lonely',
-    text: 'Pip decided to rest and visit his friends tomorrow.',
-    ending: true,
-    quiet: true
+  '11': {
+    image: 'strawberry-11.png',
+    text: 'Pip, Poppy, and Daisy had a magical picnic. They discovered that the sweetest part of an adventure is the friends you meet along the way.',
+    ending: 'The New Friends Ending'
   }
 
 };
 
-let currentPage = 'cover';
-let invitedHedgehog = false;
-let history = [];
-
 function startStory() {
 
-  invitedHedgehog = false;
-  history = [];
   currentPage = 'cover';
+  history = [];
+  daisyInvited = false;
 
   showScreen('story');
   renderPage();
 
 }
 
-function goTo(id) {
+function goTo(next) {
 
   history.push({
     page: currentPage,
-    invited: invitedHedgehog
+    invited: daisyInvited
   });
 
-  if (id === 'invite') {
-    invitedHedgehog = true;
-    id = 'cottage';
+  if (next === 'invite') {
+    daisyInvited = true;
+    next = '09';
   }
 
-  if (id === 'share') {
-    id = invitedHedgehog ? 'party' : 'picnic';
+  if (next === 'share') {
+    next = daisyInvited ? '11' : '10a';
   }
 
-  currentPage = id;
+  if (next === 'forgive' && daisyInvited) {
+    next = '11';
+  }
+
+  currentPage = next;
+
   renderPage();
 
 }
 
 function previousPage() {
 
-  if (!history.length) {
+  if (history.length === 0) {
     showScreen('library');
     return;
   }
@@ -698,70 +724,21 @@ function previousPage() {
   const previous = history.pop();
 
   currentPage = previous.page;
-  invitedHedgehog = previous.invited;
+  daisyInvited = previous.invited;
 
   renderPage();
 
 }
 
-function resizePage() {
-
-  const data = pages[currentPage];
-  const name = data.art || currentPage;
-  const [x,y,w,h] = art[name];
-
-  const scale = Math.min(
-    window.innerWidth / w,
-    window.innerHeight / h
-  );
-
-  const page = document.getElementById('page');
-
-  page.style.width = (w * scale) + 'px';
-  page.style.height = (h * scale) + 'px';
-
-}
-
-function makeTapZone(label, zone, action) {
+function createButton(label, action) {
 
   const button = document.createElement('button');
 
-  button.className = 'tap-zone';
-  button.setAttribute('aria-label', label);
-
-  const [left,top,width,height] = zone;
-
-  button.style.left = left + '%';
-  button.style.top = top + '%';
-  button.style.width = width + '%';
-  button.style.height = height + '%';
-
+  button.className = 'next-page';
+  button.textContent = label;
   button.onclick = action;
 
-  document.getElementById('page')
-    .appendChild(button);
-
-}
-
-function makeChoices(choices) {
-
-  const container = document.createElement('div');
-  container.className = 'extra-choices';
-
-  choices.forEach(([label, action]) => {
-
-    const button = document.createElement('button');
-
-    button.className = 'extra-choice';
-    button.textContent = label;
-    button.onclick = action;
-
-    container.appendChild(button);
-
-  });
-
-  document.getElementById('page')
-    .appendChild(container);
+  return button;
 
 }
 
@@ -770,77 +747,105 @@ function renderPage() {
   stopSpeech();
 
   const data = pages[currentPage];
-  const page = document.getElementById('page');
 
-  page.innerHTML = '';
+  const page = document.getElementById('bookPage');
+  const image = document.getElementById('storyImage');
+  const words = document.getElementById('storyWords');
+  const actions = document.getElementById('storyActions');
+  const ending = document.getElementById('endingTitle');
 
-  setArt(page, data.art || currentPage);
-  resizePage();
+  image.src = 'images/' + data.image;
 
-  page.classList.remove('turning');
-  void page.offsetWidth;
-  page.classList.add('turning');
+  image.alt = data.text || 'The Very Big Strawberry cover';
 
-  if (data.ending) {
+  image.onerror = function() {
+    image.alt = 'Missing illustration: ' + data.image;
+  };
 
-    if (data.quiet) {
+  words.textContent = data.text;
+  words.hidden = !data.text;
 
-      const note = document.createElement('div');
-      note.className = 'extra-choice';
-      note.style.position = 'absolute';
-      note.style.top = '3%';
-      note.style.left = '4%';
-      note.style.width = '92%';
-      note.textContent =
-        'The Quiet Afternoon Ending. ' + data.text;
+  ending.hidden = !data.ending;
+  ending.textContent = data.ending || '';
 
-      page.appendChild(note);
+  actions.innerHTML = '';
 
-    }
+  document.getElementById('decoration').hidden =
+    currentPage === 'cover';
 
-    makeChoices([
-      ['Read again', startStory],
-      ['Back to our library',
-        () => showScreen('library')]
-    ]);
+  document.getElementById('pageNumber').textContent =
+    currentPage === 'cover'
+      ? 'A Little Chapters adventure'
+      : 'Chapter journey · ' + history.length;
 
-  } else if (data.illustrated) {
+  image.onclick = null;
 
-    data.choices.forEach(([label,next], i) => {
+  if (data.choices) {
 
-      makeTapZone(
-        label,
-        data.zones[i],
-        () => goTo(next)
-      );
+    const choices = document.createElement('div');
+
+    choices.className = 'choices';
+
+    data.choices.forEach(choice => {
+
+      const button = document.createElement('button');
+
+      button.className = 'choice';
+
+      const picture = document.createElement('img');
+
+      picture.src = 'images/' + choice.image;
+      picture.alt = '';
+
+      const label = document.createElement('span');
+
+      label.textContent = choice.label;
+
+      button.appendChild(picture);
+      button.appendChild(label);
+
+      button.onclick = () => goTo(choice.next);
+
+      choices.appendChild(button);
 
     });
 
-  } else if (data.choices) {
+    actions.appendChild(choices);
 
-    makeChoices(
-      data.choices.map(([label,next]) => [
-        label,
-        () => goTo(next)
-      ])
+  } else if (data.ending) {
+
+    actions.appendChild(
+      createButton('Read again', startStory)
+    );
+
+    actions.appendChild(
+      createButton('Back to our little library',
+        () => showScreen('library'))
     );
 
   } else if (data.next) {
 
-    makeTapZone(
-      'Turn the page',
-      [0,0,100,100],
-      () => goTo(data.next)
+    actions.appendChild(
+      createButton(
+        data.button || 'Turn the page ›',
+        () => goTo(data.next)
+      )
     );
 
-    const arrow = document.createElement('div');
+    image.onclick = () => goTo(data.next);
 
-    arrow.className = 'next-arrow';
-    arrow.textContent = '›';
-    arrow.setAttribute('aria-hidden','true');
+  }
 
-    page.appendChild(arrow);
+  page.classList.remove('turning');
 
+  void page.offsetWidth;
+
+  page.classList.add('turning');
+
+  window.scrollTo(0, 0);
+
+  if (automaticReading) {
+    readAloud();
   }
 
 }
@@ -854,24 +859,52 @@ function readAloud() {
 
   stopSpeech();
 
-  const voice = new SpeechSynthesisUtterance(
-    pages[currentPage].text
-  );
+  const data = pages[currentPage];
+
+  let text = data.text || 'The Very Big Strawberry.';
+
+  if (data.choices) {
+    text += ' ' + data.choices
+      .map(choice => choice.label)
+      .join('. Or, ');
+  }
+
+  const voice = new SpeechSynthesisUtterance(text);
 
   voice.lang = 'en-US';
-  voice.rate = .85;
+  voice.rate = 0.85;
   voice.pitch = 1.1;
 
   speechSynthesis.speak(voice);
 
 }
 
-window.addEventListener('resize', () => {
+function toggleVoice() {
 
-  if (document.getElementById('story')
-      .classList.contains('active')) {
-    resizePage();
+  automaticReading = !automaticReading;
+
+  document.getElementById('voiceToggle').textContent =
+    'Automatic reading: ' +
+    (automaticReading ? 'On' : 'Off');
+
+}
+
+const preload = new Set();
+
+Object.values(pages).forEach(page => {
+
+  preload.add(page.image);
+
+  if (page.choices) {
+    page.choices.forEach(choice => preload.add(choice.image));
   }
+
+});
+
+preload.forEach(filename => {
+
+  const image = new Image();
+  image.src = 'images/' + filename;
 
 });
 
